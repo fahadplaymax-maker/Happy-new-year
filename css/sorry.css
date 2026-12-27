@@ -1,0 +1,770 @@
+/* ==========================================================================
+   sorry.css — 03 · "Special Sorry" (the velvet love-letter stage on shak.html)
+   A jewel-box panel in deep plum & rose that holds only one long, heartfelt
+   apology. Everything moves gently: lines drift in one after another, a
+   glowing thread fills as she reads, the "Na ... Na ..." lines get crossed
+   out, the cute sorry notes pop hearts when tapped, and the final shout
+   beats like a heart. Base styles are the complete static picture, so
+   reduced-motion / no-JS keep every word readable and beautiful.
+   ========================================================================== */
+
+.sps {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 64rem;
+  margin: clamp(3.2rem, 7vw, 5.6rem) auto 0;
+  border-radius: clamp(1.7rem, 3.6vw, 3rem);
+  overflow: hidden;
+  color: #fff3e6;
+  background:
+    radial-gradient(90% 42% at 50% 0%, rgba(255, 150, 120, 0.22) 0%, transparent 70%),
+    radial-gradient(70% 34% at 100% 100%, rgba(255, 100, 150, 0.2) 0%, transparent 70%),
+    linear-gradient(168deg, #2a0f3a 0%, #3a1244 34%, #4a173f 66%, #30103a 100%);
+  box-shadow:
+    0 70px 140px -60px rgba(24, 5, 26, 0.9),
+    0 30px 70px -40px rgba(255, 110, 150, 0.35),
+    inset 0 0 0 1px rgba(255, 215, 165, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --sps-gold: #ffe7a6;
+  --sps-peach: #ffb48a;
+  --sps-rose: #ff8fb4;
+  --sps-ivory: #fff4e8;
+}
+
+/* ---------- Decorative world behind the letter ---------- */
+.sps__world { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+
+/* auroras are full-panel layers (their box never pokes out of the card) */
+.sps__aurora {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.sps__aurora--a {
+  background-image: radial-gradient(closest-side, rgba(255, 110, 160, 0.5), transparent 72%);
+  background-size: 36rem 36rem;
+  background-position: -14% -18%;
+  animation: spsDriftA 17s ease-in-out infinite alternate;
+}
+.sps__aurora--b {
+  background-image: radial-gradient(closest-side, rgba(160, 110, 255, 0.46), transparent 72%);
+  background-size: 34rem 34rem;
+  background-position: 112% 46%;
+  animation: spsDriftB 21s ease-in-out infinite alternate;
+}
+.sps__aurora--c {
+  background-image: radial-gradient(closest-side, rgba(255, 170, 90, 0.38), transparent 72%);
+  background-size: 32rem 32rem;
+  background-position: 8% 108%;
+  animation: spsDriftC 19s ease-in-out -6s infinite alternate-reverse;
+}
+
+/* huge outline words — the box is the full panel, the letters bleed inside and get clipped */
+.sps__word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+  padding-block: 0.18em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(6.5rem, 23vw, 20rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 205, 160, 0.16);
+  user-select: none;
+}
+.sps__word--top { top: -0.3em; rotate: -3deg; }
+.sps__word--end { bottom: 0.2rem; rotate: 2deg; -webkit-text-stroke-color: rgba(255, 160, 190, 0.16); }
+
+.sps__stamp {
+  position: absolute;
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12.4px;
+  overflow: visible;
+  will-change: transform;
+}
+.sps__stamp--a { top: 2rem; left: 1.3rem; width: clamp(4.8rem, 7vw, 7.4rem); color: rgba(255, 221, 170, 0.55); animation: spsSpin 46s linear infinite; }
+.sps__stamp--b { bottom: 2.4rem; right: 1.4rem; width: clamp(4.6rem, 6.4vw, 6.6rem); color: rgba(255, 160, 190, 0.55); animation: spsSpin 38s linear infinite reverse; }
+
+.sps__burst {
+  position: absolute;
+  color: #ffd36b;
+  overflow: visible;
+  opacity: 0.5;
+  transform-origin: 50% 50%;
+  animation: spsBurst 9.5s cubic-bezier(0.25, 0.6, 0.3, 1) -2.2s infinite;
+  will-change: transform, opacity;
+}
+.sps__burst--a { top: 2.2rem; right: 2.2rem; width: clamp(7.6rem, 13vw, 12.5rem); }
+.sps__burst--b { bottom: 2.8rem; left: 2.2rem; width: clamp(7rem, 11.5vw, 11rem); color: #ff8fb4; opacity: 0.45; animation-duration: 11.5s; animation-delay: -6.4s; }
+
+/* the reading thread: fills as she scrolls through the letter */
+.sps__thread {
+  position: absolute;
+  left: clamp(0.95rem, 2.2vw, 1.7rem);
+  top: clamp(6rem, 12vw, 9rem);
+  bottom: clamp(6rem, 12vw, 9rem);
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(255, 214, 170, 0.14);
+}
+.sps__thread i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffd36b 0%, #ff8fb4 50%, #d9b3ff 100%);
+  transform-origin: top center;
+  transform: scaleY(var(--sp, 0));
+  box-shadow: 0 0 14px rgba(255, 143, 180, 0.7);
+}
+.sps__thread b {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--sp, 0) * 100%);
+  translate: -50% -50%;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffd0dc;
+  text-shadow: 0 0 12px rgba(255, 120, 160, 0.95);
+  opacity: calc(var(--sp, 0) * 14);
+  transition: top 0.18s linear;
+}
+
+/* drifting hearts, petals & sparkles along the edges */
+.sps-orn {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--s, 1.6rem);
+  line-height: 1;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 14px rgba(255, 150, 180, 0.5));
+  animation: spsBob var(--dur, 7s) ease-in-out var(--dl, 0s) infinite alternate;
+  will-change: transform;
+}
+.sps-spark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-style: normal;
+  font-size: var(--s, 0.9rem);
+  line-height: 1;
+  color: var(--c, #ffd36b);
+  text-shadow: 0 0 12px var(--c, #ffd36b);
+  opacity: 0.7;
+  animation: spsTwinkle var(--dur, 4s) ease-in-out var(--dl, 0s) infinite;
+}
+
+/* ---------- Content column ---------- */
+.sps__in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(3.6rem, 7.4vw, 6rem) clamp(1.15rem, 5vw, 4.6rem) clamp(2.8rem, 6vw, 4.6rem);
+}
+
+/* gradient ink that slowly pans */
+.sps-grad {
+  background-image: linear-gradient(100deg, #ffe7a6 0%, #ffb48a 24%, #ff8fb4 50%, #ffd36b 76%, #ffe7a6 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  animation: spsPan 7s ease-in-out infinite alternate;
+}
+
+/* playful emojis */
+.sps-emo {
+  display: inline-block;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: -0.08em;
+  filter: drop-shadow(0 6px 16px rgba(255, 130, 165, 0.45));
+  will-change: transform;
+}
+.sps-emo--plead { animation: spsPlead 2.9s ease-in-out infinite; }
+.sps-emo--float { animation: spsFloatEmo 4.6s ease-in-out infinite alternate; }
+.sps-emo--beat { animation: spsBeat 1.9s ease-in-out infinite; }
+.sps-emo--sway { animation: spsSway 3.6s ease-in-out infinite alternate; }
+.sps-emo--flutter { animation: spsFlutter 3.2s ease-in-out infinite; }
+.sps-emo--kiss { animation: spsKiss 3.4s ease-in-out infinite; }
+
+/* ---------- Opening ---------- */
+.sps__intro { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+.sps__title {
+  font: 800 clamp(2.55rem, 6.3vw, 5.1rem) / 0.98 var(--font-display);
+  letter-spacing: -0.038em;
+  color: var(--sps-ivory);
+  text-wrap: balance;
+  text-shadow: 0 8px 40px rgba(255, 130, 160, 0.35);
+}
+.sps__title .sps-emo { font-size: 0.7em; margin-right: 0.1em; vertical-align: -0.02em; }
+.sps__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.09em;
+  letter-spacing: -0.015em;
+  padding-right: 0.04em;
+}
+
+.sps__verse {
+  margin-top: clamp(1rem, 2.2vw, 1.45rem);
+  display: grid;
+  gap: 0.42rem;
+  justify-items: center;
+  max-width: 43rem;
+}
+.sps__verse p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.24rem, 1.15vw + 0.95rem, 1.62rem);
+  line-height: 1.46;
+  color: rgba(255, 243, 234, 0.94);
+  text-wrap: balance;
+}
+.sps__verse + .sps__verse,
+.sps__verse--gap { margin-top: clamp(0.95rem, 2vw, 1.25rem); }
+.sps__verse--say { margin-top: clamp(1.4rem, 2.8vw, 1.9rem); }
+
+/* standalone serif line */
+.sps__line {
+  margin-top: clamp(1rem, 2.2vw, 1.4rem);
+  max-width: 43rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.24rem, 1.15vw + 0.95rem, 1.62rem);
+  line-height: 1.46;
+  color: rgba(255, 243, 234, 0.94);
+  text-wrap: balance;
+}
+.sps__line--loud {
+  margin-top: clamp(1.05rem, 2.4vw, 1.6rem);
+  font-size: clamp(1.75rem, 3.1vw + 0.8rem, 2.85rem);
+  line-height: 1.16;
+  color: var(--sps-ivory);
+}
+
+/* handwritten golden lines */
+.sps__hand-line {
+  margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
+  max-width: 40rem;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 2.3vw + 1.05rem, 2.7rem);
+  line-height: 1.18;
+  color: #ffe08a;
+  text-wrap: balance;
+  rotate: -1.2deg;
+  text-shadow: 0 0 26px rgba(255, 190, 110, 0.3);
+}
+.sps__hand-line em { font-style: normal; }
+.sps__hand-line .sps-emo { font-size: 0.82em; }
+.sps__hand-line--big {
+  margin-top: clamp(1.3rem, 2.8vw, 1.9rem);
+  font-size: clamp(2.05rem, 2.8vw + 1.1rem, 3.05rem);
+}
+
+/* ---------- Heart divider ---------- */
+.sps__div {
+  width: min(100%, 22rem);
+  margin: clamp(2.2rem, 4.8vw, 3.4rem) auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--sps-rose);
+}
+.sps__div i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 214, 170, 0.55)); }
+.sps__div i:last-child { background: linear-gradient(90deg, rgba(255, 214, 170, 0.55), transparent); }
+.sps__div span {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #ff8fb4;
+  filter: drop-shadow(0 0 10px rgba(255, 120, 160, 0.8));
+  animation: spsBeat 2.2s ease-in-out infinite;
+}
+
+/* ---------- Chapters ---------- */
+.sps__chap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(1.8rem, 4vw, 2.9rem);
+}
+
+.sps__h {
+  font: 800 clamp(1.7rem, 2.9vw + 0.6rem, 2.7rem) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--sps-ivory);
+  text-wrap: balance;
+  text-shadow: 0 6px 30px rgba(255, 130, 160, 0.25);
+}
+.sps__h .sps-emo { font-size: 0.95em; margin-inline: 0.08em; }
+.sps__h--maan { font-size: clamp(1.95rem, 3.8vw + 0.5rem, 3.35rem); line-height: 1.12; }
+.sps__h--cute { font-size: clamp(1.45rem, 2.2vw + 0.6rem, 2.1rem); color: #ffe9c9; }
+.sps__h .sps-grad { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* the promise card */
+.sps__promise {
+  position: relative;
+  margin: clamp(1.4rem, 3vw, 2rem) auto 0;
+  max-width: 40rem;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem) clamp(1.2rem, 3vw, 2.2rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 214, 150, 0.16), rgba(255, 140, 180, 0.09));
+  border: 1px solid rgba(255, 214, 170, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 26px 60px -36px rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sps__promise::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.42em;
+  left: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 4.4rem;
+  line-height: 1;
+  color: rgba(255, 211, 120, 0.55);
+  pointer-events: none;
+}
+.sps__promise p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.32rem, 1.6vw + 0.95rem, 1.85rem);
+  line-height: 1.4;
+  color: #fff1e2;
+  text-wrap: balance;
+}
+
+/* "Tumhari khushi ke liye, / Tumhare sukoon ke liye, / ..." ladder */
+.sps__ladder {
+  margin-top: clamp(1.7rem, 3.6vw, 2.4rem);
+  display: grid;
+  gap: 0.34rem;
+  justify-items: center;
+}
+.sps__ladder-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.55rem, 2.4vw + 0.8rem, 2.35rem);
+  line-height: 1.22;
+  color: var(--sps-ivory);
+  text-wrap: balance;
+}
+.sps__ladder-line em { padding-inline: 0.04em; }
+.sps__ladder-line--all {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(1.32rem, 1.5vw + 0.78rem, 1.95rem);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.sps__ladder-line--all .sps-emo { font-size: 0.82em; }
+@media (min-width: 860px) {
+  .sps__ladder { justify-items: start; padding-left: 10%; }
+  .sps__ladder-line:nth-child(2) { margin-left: 1.9rem; }
+  .sps__ladder-line:nth-child(3) { margin-left: 3.8rem; }
+  .sps__ladder-line--all { margin-left: 1.9rem; }
+}
+
+/* "Na mujhe behas karni hai, / Na apni ghalti ko justify karna hai, / Bas ..." */
+.sps__na {
+  margin-top: clamp(1.8rem, 3.6vw, 2.5rem);
+  width: 100%;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+.sps__na-line {
+  max-width: 40rem;
+  padding: 0.72rem 1.2rem;
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 214, 170, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font: 600 clamp(1.02rem, 0.8vw + 0.86rem, 1.24rem) / 1.45 var(--font-sans);
+  color: rgba(255, 243, 234, 0.92);
+}
+/* the crossing-out line is painted as an inline background, so it stays one
+   clean stroke per wrapped line at every screen width */
+.sps__na-line > span {
+  background-image: linear-gradient(90deg, rgba(255, 143, 180, 0.15), #ff8fb4 8%, #ffd36b 50%, #ff8fb4 92%, rgba(255, 143, 180, 0.15));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.8s var(--ease) 0.35s;
+}
+html.js .sps__na-line:not(.in) > span { background-size: 0% 0.12em; }
+
+.sps__na-line--yes {
+  padding: 0.86rem 1.35rem;
+  background: linear-gradient(100deg, #ffe3a0 0%, #ffb48a 30%, #ff8fb4 62%, #ffd36b 100%);
+  background-size: 200% 100%;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #310c1f;
+  font: 800 clamp(1.06rem, 0.9vw + 0.88rem, 1.32rem) / 1.4 var(--font-display);
+  letter-spacing: -0.01em;
+  box-shadow: 0 22px 46px -18px rgba(255, 130, 160, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  animation: spsBannerPan 8s ease-in-out infinite alternate;
+}
+.sps__na-line--yes > span { background-image: none; }
+
+/* ---------- A Little Cute Sorry For You: tappable notes ---------- */
+.sps__notes {
+  list-style: none;
+  margin: clamp(1.7rem, 3.6vw, 2.4rem) auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: 39rem;
+  display: grid;
+  gap: 0.78rem;
+}
+.sps-note {
+  --e1: #ffe3b0;
+  --e2: #ff9a6a;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  padding: 0.72rem 1.1rem 0.72rem 0.82rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(255, 214, 170, 0.26);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  color: #fff3e6;
+  font: 600 clamp(1rem, 0.5vw + 0.92rem, 1.13rem) / 1.4 var(--font-sans);
+  box-shadow: 0 18px 38px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.sps-note__emoji {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50%;
+  font-size: 1.32rem;
+  line-height: 1;
+  background: radial-gradient(circle at 32% 26%, var(--e1), var(--e2));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s var(--ease-pop);
+}
+/* soft pulsing ring = a quiet "tap me" without adding a single word */
+.sps-note__emoji::after {
+  content: '';
+  position: absolute;
+  inset: -0.2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 180, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  animation: spsRing 3.6s ease-out infinite;
+}
+.sps__notes li:nth-child(1) .sps-note__emoji::after { animation-delay: 0.2s; }
+.sps__notes li:nth-child(2) .sps-note__emoji::after { animation-delay: 0.75s; }
+.sps__notes li:nth-child(3) .sps-note__emoji::after { animation-delay: 1.3s; }
+.sps__notes li:nth-child(4) .sps-note__emoji::after { animation-delay: 1.85s; }
+.sps__notes li:nth-child(5) .sps-note__emoji::after { animation-delay: 2.4s; }
+.sps__notes li:nth-child(6) .sps-note__emoji::after { animation-delay: 2.95s; }
+.sps-note__text { flex: 1; min-width: 0; }
+.sps__notes li:nth-child(1) .sps-note { --e1: #ffe3b0; --e2: #ff9a6a; }
+.sps__notes li:nth-child(2) .sps-note { --e1: #fff6ea; --e2: #cfd9ff; }
+.sps__notes li:nth-child(3) .sps-note { --e1: #ffd6e6; --e2: #ff7aa8; }
+.sps__notes li:nth-child(4) .sps-note { --e1: #ffe0c2; --e2: #ff8a7a; }
+.sps__notes li:nth-child(5) .sps-note { --e1: #ffe9a8; --e2: #ffb13b; }
+.sps__notes li:nth-child(6) .sps-note { --e1: #ffc9d4; --e2: #ff4d6d; }
+.sps-note--last { justify-content: center; text-align: center; }
+.sps-note--last .sps-note__text {
+  flex: 0 1 auto;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15em;
+  letter-spacing: -0.01em;
+}
+@media (hover: hover) {
+  .sps-note:hover {
+    transform: translateY(-4px) scale(1.015);
+    border-color: rgba(255, 214, 170, 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06));
+    box-shadow: 0 26px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 214, 170, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .sps-note:hover .sps-note__emoji { transform: scale(1.14) rotate(-8deg); }
+}
+.sps-note:active { transform: translateY(-1px) scale(0.985); }
+.sps-note:focus-visible { outline: 3px solid #ffd36b; outline-offset: 3px; }
+.sps-note.is-pop { animation: spsJelly 0.68s var(--ease); }
+.sps-note.is-pop .sps-note__emoji { animation: spsEmojiPop 0.68s var(--ease-pop); }
+
+/* ---------- My Final Request ---------- */
+.sps__plea {
+  position: relative;
+  margin-top: clamp(1.1rem, 2.6vw, 1.7rem);
+  max-width: 46rem;
+  font: 800 clamp(2.05rem, 4.6vw + 0.6rem, 4rem) / 1.02 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--sps-ivory);
+  text-wrap: balance;
+  text-shadow: 0 10px 44px rgba(255, 120, 160, 0.4);
+}
+.sps__plea::before {
+  content: '';
+  position: absolute;
+  inset: -34% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 150, 120, 0.34), transparent 72%);
+  opacity: 0.7;
+  animation: spsGlowPulse 4.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.sps__plea .sps-emo { font-size: 0.7em; }
+
+/* ---------- Finale ---------- */
+.sps__finale {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(2.8rem, 6vw, 4.6rem);
+  padding-top: clamp(2.1rem, 4.6vw, 3.3rem);
+}
+.sps__finale::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(100%, 30rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 170, 0.6), transparent);
+}
+.sps__shout {
+  font: 800 clamp(2.15rem, 6vw + 0.3rem, 5.2rem) / 0.95 var(--font-display);
+  letter-spacing: -0.032em;
+  color: var(--sps-ivory);
+  text-wrap: balance;
+  text-shadow: 0 12px 50px rgba(255, 110, 150, 0.45);
+  animation: spsHeart 2.8s ease-in-out infinite;
+  will-change: scale;
+}
+
+.sps__verse--final-verse { margin-top: clamp(1.3rem, 2.8vw, 1.8rem); }
+.sps__verse--final-verse p { font-size: clamp(1.34rem, 1.5vw + 1rem, 1.95rem); }
+
+.sps__banner {
+  margin-top: clamp(1.9rem, 3.8vw, 2.5rem);
+  display: inline-block;
+  max-width: 46rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 1.7rem;
+  text-align: center;
+  font: 800 clamp(0.95rem, 1.5vw + 0.55rem, 1.38rem) / 1.42 var(--font-display);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: #340d20;
+  background: linear-gradient(100deg, #ffe3a0 0%, #ffb48a 28%, #ff8fb4 55%, #ffd36b 82%, #ffe3a0 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 24px 54px -20px rgba(255, 143, 180, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  text-wrap: balance;
+  animation: spsBannerPan 8s ease-in-out infinite alternate;
+}
+.sps__banner-emos { white-space: nowrap; }
+.sps__banner .sps-emo { filter: none; font-size: 1.08em; vertical-align: -0.14em; }
+
+.sps__fin {
+  margin-top: clamp(1.5rem, 3vw, 2.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: #ff8fb4;
+}
+.sps__fin i { display: block; width: clamp(2.4rem, 8vw, 6rem); height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 214, 170, 0.6)); }
+.sps__fin i:last-child { background: linear-gradient(90deg, rgba(255, 214, 170, 0.6), transparent); }
+.sps__fin span {
+  font-size: 0.9rem;
+  line-height: 1;
+  color: #ff9fc0;
+  filter: drop-shadow(0 0 10px rgba(255, 120, 160, 0.8));
+  animation: spsBeat 2s ease-in-out infinite;
+}
+.sps__fin span:nth-child(3) { font-size: 1.32rem; color: #ff6b8d; animation-delay: 0.18s; }
+.sps__fin span:nth-child(4) { font-size: 1rem; animation-delay: 0.36s; }
+
+/* ---------- Reveal variants (only when JS is on) ---------- */
+html.js .sps .rv--l { transform: translateX(-34px) rotate(-1.2deg); }
+html.js .sps .rv--r { transform: translateX(34px) rotate(1.2deg); }
+html.js .sps .rv--pop { transform: translateY(24px) scale(0.92); }
+html.js .sps .rv--l.in,
+html.js .sps .rv--r.in,
+html.js .sps .rv--pop.in { transform: none; }
+
+/* ---------- Keyframes (all prefixed sps) ---------- */
+@keyframes spsPan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes spsBannerPan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes spsSpin { to { transform: rotate(360deg); } }
+@keyframes spsBurst {
+  0%       { transform: rotate(0deg) scale(0.08); opacity: 0; }
+  6%       { opacity: 0; }
+  16%      { transform: rotate(10deg) scale(0.68); opacity: 0.5; }
+  32%      { transform: rotate(22deg) scale(1); opacity: 0.5; }
+  64%      { transform: rotate(34deg) scale(1.12); opacity: 0.2; }
+  84%, 100% { transform: rotate(40deg) scale(1.2); opacity: 0; }
+}
+@keyframes spsDriftA { from { background-position: -14% -18%; } to { background-position: -4% -6%; } }
+@keyframes spsDriftB { from { background-position: 112% 46%; } to { background-position: 104% 38%; } }
+@keyframes spsDriftC { from { background-position: 8% 108%; } to { background-position: 18% 98%; } }
+@keyframes spsRing {
+  0% { opacity: 0; transform: scale(0.86); }
+  18% { opacity: 0.85; }
+  55% { opacity: 0.3; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.32); }
+}
+@keyframes spsBob {
+  from { transform: translateY(-0.55rem) rotate(-7deg); }
+  to { transform: translateY(0.6rem) rotate(7deg); }
+}
+@keyframes spsTwinkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.15) rotate(30deg); }
+}
+@keyframes spsPlead {
+  0%, 100% { transform: rotate(-7deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.09) translateY(-0.1em); }
+}
+@keyframes spsFloatEmo {
+  from { transform: translateY(-0.16em) rotate(-6deg); }
+  to { transform: translateY(0.14em) rotate(6deg); }
+}
+@keyframes spsBeat {
+  0%, 100% { transform: scale(1); }
+  16% { transform: scale(1.24); }
+  30% { transform: scale(1); }
+  44% { transform: scale(1.16); }
+  60% { transform: scale(1); }
+}
+@keyframes spsSway {
+  from { transform: rotate(-11deg); }
+  to { transform: rotate(11deg); }
+}
+@keyframes spsFlutter {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg) scaleX(1); }
+  25% { transform: translate(0.12em, -0.18em) rotate(6deg) scaleX(0.82); }
+  50% { transform: translate(-0.08em, -0.26em) rotate(-4deg) scaleX(1); }
+  75% { transform: translate(0.1em, -0.1em) rotate(8deg) scaleX(0.86); }
+}
+@keyframes spsKiss {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-10deg) scale(1.14); }
+  55% { transform: rotate(8deg) scale(1.04); }
+}
+@keyframes spsGlowPulse {
+  from { opacity: 0.5; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+@keyframes spsHeart {
+  0%, 100% { scale: 1; }
+  14% { scale: 1.03; }
+  28% { scale: 1; }
+  42% { scale: 1.022; }
+  56% { scale: 1; }
+}
+@keyframes spsJelly {
+  0% { scale: 1; }
+  25% { scale: 1.045 0.94; rotate: -1.4deg; }
+  45% { scale: 0.97 1.04; rotate: 1.2deg; }
+  65% { scale: 1.02 0.98; rotate: -0.6deg; }
+  85% { scale: 0.995 1.005; rotate: 0.3deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+@keyframes spsEmojiPop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.38) rotate(-14deg); }
+  65% { transform: scale(0.92) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .sps__thread,
+  .sps__stamp--a,
+  .sps-orn--d { display: none; }
+  /* gentler sideways drift on narrow screens so lines never peek past the card */
+  html.js .sps .rv--l { transform: translateX(-14px) rotate(-0.7deg); }
+  html.js .sps .rv--r { transform: translateX(14px) rotate(0.7deg); }
+  .sps__word { font-size: clamp(5.4rem, 29vw, 9rem); }
+  .sps__in { padding-top: clamp(3rem, 12vw, 4.2rem); }
+  .sps__stamp--b { width: 4.2rem; bottom: 1.6rem; right: 1rem; }
+  .sps__burst--a { top: 1rem; right: 1.4rem; width: 6.8rem; }
+  .sps__burst--b { bottom: 1.4rem; left: 1.4rem; width: 6.2rem; }
+  .sps-orn { opacity: 0.62; }
+  .sps__title .sps-emo { font-size: 0.66em; }
+  .sps__notes { gap: 0.66rem; }
+  .sps-note { padding: 0.66rem 0.9rem 0.66rem 0.7rem; gap: 0.75rem; border-radius: 1rem; }
+  .sps-note__emoji { width: 2.3rem; height: 2.3rem; font-size: 1.2rem; }
+  .sps__banner { border-radius: 1.5rem; padding: 0.8rem 1.15rem; }
+  .sps__na-line { padding: 0.66rem 1rem; }
+  .sps__na-line--yes { padding: 0.8rem 1.05rem; }
+}
+@media (max-width: 420px) {
+  .sps-orn--sm-hide { display: none; }
+  .sps__in { padding-inline: 0.95rem; }
+  .sps__promise { padding-inline: 1rem; }
+  .sps__hand-line { font-size: clamp(1.75rem, 9vw, 2.2rem); }
+  .sps__hand-line--big { font-size: clamp(1.9rem, 9.6vw, 2.4rem); }
+}
+
+/* ---------- Reduced motion: everything simply rests in its pretty place ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .sps .rv,
+  html.js .sps .rv--l,
+  html.js .sps .rv--r,
+  html.js .sps .rv--pop {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 0.3s ease;
+    transition-delay: 0s;
+  }
+  .sps *,
+  .sps *::before,
+  .sps *::after { animation: none !important; }
+  html.js .sps .sps__na-line > span { background-size: 100% 0.12em; }
+  .sps__na-line > span { transition: none; }
+  .sps__thread i { transform: scaleY(1); }
+  .sps__thread b { top: 100%; opacity: 0.9; transition: none; }
+  .sps-note__emoji::after { display: none; }
+}

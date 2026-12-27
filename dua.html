@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Meri Dua, Tumhare Liye — Naya Saal Mubarak</title>
   <meta name="description" content="Naya saal ki meri dua, sirf tumhare liye — sukoon, khushiyan aur hamesha tumhara saath.">
-  <meta name="theme-color" content="#08040f">
+  <meta name="theme-color" content="#170a36">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd08a'/%3E%3Cstop offset='.5' stop-color='%23ff6a55'/%3E%3Cstop offset='1' stop-color='%23ff3e8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2308040f'/%3E%3Cpath d='M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36b'/%3E%3Cstop offset='.5' stop-color='%23ff7a3d'/%3E%3Cstop offset='1' stop-color='%23ff3d8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23170a36'/%3E%3Cpath d='M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/pages-b.css">
+  <link rel="stylesheet" href="assets/css/newyear.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body data-page="dua" data-mood="dua">
@@ -24,6 +25,123 @@
     <symbol id="i-replay" viewBox="0 0 24 24">
       <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.2v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <!-- Happy New Year backdrop symbols -->
+    <defs>
+      <radialGradient id="nyBurstGlow">
+        <stop offset="0" stop-color="#fff6dc" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#ffd98a" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nyLanG" cx="50%" cy="68%" r="64%">
+        <stop offset="0" stop-color="#fff8d6"/><stop offset=".34" stop-color="#ffd166"/><stop offset=".72" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9432f"/>
+      </radialGradient>
+      <radialGradient id="nyFlameG" cx="50%" cy="72%" r="62%">
+        <stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd35a"/><stop offset="1" stop-color="#ff7a1f"/>
+      </radialGradient>
+      <radialGradient id="nyDiyaGlow">
+        <stop offset="0" stop-color="#ffd36b" stop-opacity=".62"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nyMariG" cx="36%" cy="32%" r="72%">
+        <stop offset="0" stop-color="#fff0a8"/><stop offset=".42" stop-color="#ffc233"/><stop offset=".82" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e65a14"/>
+      </radialGradient>
+      <path id="nyStampPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+      <g id="nyToranHalf">
+        <path d="M0 6 Q80 112 160 10" fill="none" stroke="#2f7a4a" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="12" cy="24" rx="7" ry="2.6" fill="#3c8f55" transform="rotate(40 12 24)"/>
+        <ellipse cx="34" cy="47" rx="7" ry="2.6" fill="#2f7a4a" transform="rotate(30 34 47)"/>
+        <ellipse cx="126" cy="50" rx="7" ry="2.6" fill="#2f7a4a" transform="rotate(-32 126 50)"/>
+        <ellipse cx="148" cy="28" rx="7" ry="2.6" fill="#3c8f55" transform="rotate(-42 148 28)"/>
+        <g>
+          <circle cx="8" cy="16" r="10" fill="url(#nyMariG)"/>
+          <circle cx="19.2" cy="28.4" r="10.5" fill="#ffb627"/>
+          <circle cx="32" cy="40.1" r="11" fill="url(#nyMariG)"/>
+          <circle cx="44.8" cy="49.1" r="10" fill="#ff9a2e"/>
+          <circle cx="57.6" cy="55.4" r="10.5" fill="url(#nyMariG)"/>
+          <circle cx="70.4" cy="59" r="11" fill="#ffcf4d"/>
+          <circle cx="80" cy="60.4" r="11.5" fill="url(#nyMariG)"/>
+          <circle cx="94" cy="58.8" r="10.5" fill="#ff9a2e"/>
+          <circle cx="106" cy="55" r="10.5" fill="url(#nyMariG)"/>
+          <circle cx="118" cy="49.2" r="10" fill="#ffb627"/>
+          <circle cx="132" cy="39.4" r="11" fill="url(#nyMariG)"/>
+          <circle cx="145.6" cy="26.8" r="10" fill="#ff9a2e"/>
+          <circle cx="155.2" cy="15.9" r="10.5" fill="#ffcf4d"/>
+        </g>
+        <g>
+          <circle cx="25.6" cy="46" r="8" fill="#ff9a2e"/>
+          <circle cx="44" cy="58" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="63" cy="65" r="8" fill="#ffb627"/>
+          <circle cx="88" cy="69" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="106" cy="63.5" r="8" fill="#ffcf4d"/>
+          <circle cx="122" cy="55" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="139.5" cy="39.5" r="8" fill="#ffb627"/>
+        </g>
+        <path d="M80 72 Q83 80 80 87" fill="none" stroke="#2f7a4a" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="73.5" cy="79" rx="6.5" ry="2.8" fill="#3c8f55" transform="rotate(28 73.5 79)"/>
+        <ellipse cx="86.5" cy="79" rx="6.5" ry="2.8" fill="#2f7a4a" transform="rotate(-28 86.5 79)"/>
+        <circle cx="80" cy="95" r="8.5" fill="url(#nyMariG)"/>
+        <circle cx="80" cy="110" r="7" fill="#ffb627"/>
+        <path d="M80 114 Q86.5 123 80 131 Q73.5 123 80 114 Z" fill="#ffd36b"/>
+      </g>
+      <g id="nyBuntingHalf">
+        <path d="M0 6 Q80 100 160 10" fill="none" stroke="#e9b85c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M3 22.5 L29 22.6 L17 58.5 Z" fill="#ffd36b"/>
+        <path d="M29 42.2 L55 42.6 L43 78.6 Z" fill="#ff6b45"/>
+        <path d="M55 52.2 L81 52.4 L69 88.4 Z" fill="#ff4d8d"/>
+        <path d="M81 52.4 L107 52.6 L95 88.6 Z" fill="#3ad6c2"/>
+        <path d="M107 43 L133 43.4 L121 79.4 Z" fill="#a98bff"/>
+        <path d="M133 24 L159 23.6 L147 59.6 Z" fill="#fff2dc"/>
+        <g fill="#fff6dc" opacity=".9">
+          <circle cx="16" cy="23" r="2.4"/><circle cx="42" cy="42.6" r="2.4"/><circle cx="68" cy="52.6" r="2.4"/><circle cx="94" cy="52.8" r="2.4"/><circle cx="120" cy="43.4" r="2.4"/><circle cx="146" cy="24.2" r="2.4"/>
+        </g>
+      </g>
+    </defs>
+    <symbol id="ny-burst" viewBox="-100 -100 200 200">
+      <circle r="64" fill="url(#nyBurstGlow)"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M48 0 L92 0 M0 48 L0 92 M-48 0 L-92 0 M0 -48 L0 -92 M34 34 L65 65 M-34 34 L-65 65 M-34 -34 L-65 -65 M34 -34 L65 -65" stroke-width="3.2"/>
+        <path d="M43 18 L69 29 M18 43 L29 69 M-18 43 L-29 69 M-43 18 L-69 29 M-43 -18 L-69 -29 M-18 -43 L-29 -69 M18 -43 L29 -69 M43 -18 L69 -29" stroke-width="2.4" opacity=".85"/>
+        <path d="M11 5 L31 13 M5 11 L13 31 M-5 11 L-13 31 M-11 5 L-31 13 M-11 -5 L-31 -13 M-5 -11 L-13 -31 M5 -11 L13 -31 M11 -5 L31 -13" stroke-width="2" opacity=".6"/>
+      </g>
+      <g fill="currentColor">
+        <circle r="5"/>
+        <circle cx="66" cy="27" r="2.7"/><circle cx="27" cy="66" r="2.7"/><circle cx="-27" cy="66" r="2.7"/><circle cx="-66" cy="27" r="2.7"/><circle cx="-66" cy="-27" r="2.7"/><circle cx="-27" cy="-66" r="2.7"/><circle cx="27" cy="-66" r="2.7"/><circle cx="66" cy="-27" r="2.7"/>
+      </g>
+    </symbol>
+    <symbol id="ny-lantern" viewBox="0 0 64 96">
+      <ellipse cx="32" cy="46" rx="30" ry="42" fill="url(#nyDiyaGlow)" opacity=".55"/>
+      <path d="M20 12 Q32 6 44 12 L57 64 Q32 77 7 64 Z" fill="url(#nyLanG)"/>
+      <path d="M20 12 Q32 6 44 12 L42 16 Q32 12 22 16 Z" fill="#fff0b8" opacity=".85"/>
+      <g fill="none" stroke="#a52a1c" stroke-opacity=".3" stroke-width="1.3">
+        <path d="M24 15 L14 64 M32 14 L32 68 M40 15 L50 64"/>
+      </g>
+      <ellipse cx="32" cy="66" rx="11" ry="3.6" fill="#fff3c4" opacity=".95"/>
+      <ellipse cx="32" cy="65" rx="4" ry="5.8" fill="#fffdf2"/>
+    </symbol>
+    <symbol id="ny-diya" viewBox="0 0 84 72">
+      <circle cx="42" cy="30" r="30" fill="url(#nyDiyaGlow)" opacity=".7"/>
+      <path d="M8 44 Q42 58 76 44 Q69 63 42 66 Q15 63 8 44 Z" fill="#9c3d1c"/>
+      <path d="M8 44 Q42 33 76 44 Q42 53 8 44 Z" fill="#cf6429"/>
+      <path d="M14 44 Q42 52 70 44" fill="none" stroke="#ffd36b" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#ffd36b" opacity=".8">
+        <circle cx="24" cy="46.5" r="1.5"/><circle cx="34" cy="48.5" r="1.5"/><circle cx="42" cy="49" r="1.5"/><circle cx="50" cy="48.5" r="1.5"/><circle cx="60" cy="46.5" r="1.5"/>
+      </g>
+      <path d="M42 18 Q53 33 46 42 Q41 47 34 42 Q27 34 42 18 Z" fill="url(#nyFlameG)"/>
+      <path d="M42 29 Q46.5 35.5 43.6 40 Q41.5 42.3 38.6 39.8 Q35.2 36 42 29 Z" fill="#fffbe9" opacity=".9"/>
+    </symbol>
+    <symbol id="ny-toran" viewBox="0 0 320 132">
+      <use href="#nyToranHalf"/>
+      <use href="#nyToranHalf" transform="translate(320 0) scale(-1 1)"/>
+    </symbol>
+    <symbol id="ny-bunting" viewBox="0 0 320 120">
+      <use href="#nyBuntingHalf"/>
+      <use href="#nyBuntingHalf" transform="translate(320 0) scale(-1 1)"/>
+    </symbol>
+    <symbol id="ny-stamp" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 5.2" opacity=".7"/>
+      <circle cx="100" cy="100" r="61" fill="none" stroke="currentColor" stroke-width="1" opacity=".42"/>
+      <text><textPath href="#nyStampPath" startOffset="0" textLength="464" lengthAdjust="spacing">HAPPY NEW YEAR ✦ <tspan data-year>2027</tspan> ✦ HAPPY NEW YEAR ✦ <tspan data-year>2027</tspan> ✦</textPath></text>
+      <path d="M100 80 L103.9 96.1 L120 100 L103.9 103.9 L100 120 L96.1 103.9 L80 100 L96.1 96.1 Z" fill="currentColor"/>
+    </symbol>
   </svg>
 
   <div class="bg" aria-hidden="true">
@@ -33,6 +151,47 @@
     <span class="bg__grid"></span>
     <span class="bg__glow"></span>
     <span class="bg__noise"></span>
+
+    <!-- Happy New Year animated backdrop: wishes on lanterns under a crescent moon (newyear.css) -->
+    <div class="ny ny--dua" aria-hidden="true">
+      <span class="ny__sign">Happy <em>New Year</em></span>
+      <span class="ny-moon" style="--x:5.5%;--y:11%;--s:clamp(3.8rem,7.4vw,6.6rem)"></span>
+
+      <div class="ny__bursts">
+        <svg class="ny-boom" style="--x:7%;--y:26%;--s:clamp(8rem,12vw,12rem);--c:#ffd36b;--dur:10s;--dl:-2s;--r0:-10deg;--o:0.62" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:93%;--y:24%;--s:clamp(7rem,10vw,10rem);--c:#ff7aa8;--dur:11s;--dl:-5.5s;--r0:12deg;--o:0.6" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:95%;--y:70%;--s:clamp(6rem,9vw,9rem);--c:#ffb13b;--dur:12s;--dl:-8s;--r0:-6deg;--o:0.5" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:5%;--y:72%;--s:clamp(6rem,8.5vw,8.5rem);--c:#b99bff;--dur:12.5s;--dl:-4.2s;--r0:8deg;--o:0.5" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+      </div>
+
+      <span class="ny-lantern" style="--x:4%;--s:3.4rem;--dur:30s;--dl:-8s;--up:34vh;--sway:2.4vw;--o:0.88"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:13%;--s:2.2rem;--dur:24s;--dl:-17s;--up:20vh;--sway:1.6vw;--o:0.7"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:25%;--s:2.8rem;--dur:34s;--dl:-4s;--up:50vh;--sway:2.2vw;--o:0.8"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:52%;--s:1.9rem;--dur:27s;--dl:-21s;--up:26vh;--sway:1.8vw;--o:0.55"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:64%;--s:2.9rem;--dur:32s;--dl:-12s;--up:46vh;--sway:2.4vw;--o:0.8"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:82%;--s:4rem;--dur:36s;--dl:-2s;--up:60vh;--sway:3vw;--o:0.9"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+      <span class="ny-lantern" style="--x:88%;--s:2.6rem;--dur:28s;--dl:-24s;--up:28vh;--sway:2vw;--o:0.78"><svg viewBox="0 0 64 96"><use href="#ny-lantern"/></svg></span>
+
+      <span class="ny__conf">
+        <i class="ny-conf ny-conf--long" style="--x:3.6%;--s:0.30rem;--c:#ff9fc4;--dur:18.4s;--dl:-6.4s;--sw:2.3vw;--r0:25deg;--turns:434deg;--park:12vh;--o:0.72"></i>
+        <i class="ny-conf" style="--x:12.8%;--s:0.43rem;--c:#ff8a8a;--dur:15.7s;--dl:-2.2s;--sw:-1.4vw;--r0:309deg;--turns:284deg;--park:70vh;--o:0.73"></i>
+        <i class="ny-conf" style="--x:18.0%;--s:0.30rem;--c:#ffd36b;--dur:19.3s;--dl:-11.8s;--sw:1.0vw;--r0:163deg;--turns:450deg;--park:40vh;--o:0.72"></i>
+        <i class="ny-conf" style="--x:23.8%;--s:0.44rem;--c:#ffb13b;--dur:12.6s;--dl:-1.6s;--sw:2.4vw;--r0:241deg;--turns:271deg;--park:86vh;--o:0.53"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:31.2%;--s:0.46rem;--c:#ffe7a6;--dur:14.3s;--dl:-9.6s;--sw:0.2vw;--r0:168deg;--turns:445deg;--park:54vh;--o:0.61"></i>
+        <i class="ny-conf" style="--x:38.8%;--s:0.44rem;--c:#fff2dc;--dur:19.5s;--dl:-4.1s;--sw:-0.2vw;--r0:93deg;--turns:259deg;--park:30vh;--o:0.73"></i>
+        <i class="ny-conf ny-conf--long" style="--x:46.5%;--s:0.29rem;--c:#ff9fc4;--dur:15.0s;--dl:-4.5s;--sw:-2.6vw;--r0:159deg;--turns:257deg;--park:73vh;--o:0.51"></i>
+        <i class="ny-conf" style="--x:55.3%;--s:0.36rem;--c:#ff8a8a;--dur:16.2s;--dl:-11.9s;--sw:-1.4vw;--r0:152deg;--turns:394deg;--park:46vh;--o:0.67"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:60.3%;--s:0.41rem;--c:#ffd36b;--dur:12.4s;--dl:-11.3s;--sw:1.3vw;--r0:273deg;--turns:396deg;--park:15vh;--o:0.79"></i>
+        <i class="ny-conf" style="--x:65.5%;--s:0.31rem;--c:#ffb13b;--dur:16.7s;--dl:-8.5s;--sw:2.1vw;--r0:160deg;--turns:323deg;--park:58vh;--o:0.57"></i>
+        <i class="ny-conf" style="--x:73.9%;--s:0.40rem;--c:#ffe7a6;--dur:16.2s;--dl:-9.3s;--sw:0.9vw;--r0:303deg;--turns:376deg;--park:35vh;--o:0.61"></i>
+        <i class="ny-conf" style="--x:83.4%;--s:0.34rem;--c:#fff2dc;--dur:15.8s;--dl:-0.5s;--sw:-1.7vw;--r0:139deg;--turns:280deg;--park:9vh;--o:0.54"></i>
+        <i class="ny-conf ny-conf--long" style="--x:87.0%;--s:0.27rem;--c:#ff9fc4;--dur:16.5s;--dl:-13.2s;--sw:0.5vw;--r0:359deg;--turns:287deg;--park:59vh;--o:0.76"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:96.7%;--s:0.53rem;--c:#ff8a8a;--dur:18.1s;--dl:-11.2s;--sw:2.5vw;--r0:229deg;--turns:342deg;--park:19vh;--o:0.57"></i>
+      </span>
+
+      <i class="ny-shoot" style="--x:86%;--y:8%;--dur:10s;--dl:-2s;--len:11rem;--a:-22deg;--d:-42vw"></i>
+      <i class="ny-shoot" style="--x:68%;--y:20%;--dur:13s;--dl:-7s;--len:8rem;--a:-24deg;--d:-30vw"></i>
+    </div>
   </div>
 
   <header class="topbar">
@@ -42,11 +201,10 @@
     <nav class="steps" aria-label="Panno ki fehrist">
       <a class="steps__dot" href="index.html" data-nav aria-label="Pann 1: Shuruaat"></a>
       <a class="steps__dot" href="naya-saal.html" data-nav aria-label="Pann 2: Naya Saal"></a>
-      <a class="steps__dot" href="hamari-kahani.html" data-nav aria-label="Pann 3: Hamari kahani"></a>
+      <a class="steps__dot" href="shak.html" data-nav aria-label="Pann 3: Ek sachi baat"></a>
       <a class="steps__dot" href="maafi.html" data-nav aria-label="Pann 4: Maafi"></a>
       <a class="steps__dot" href="qadr.html" data-nav aria-label="Pann 5: Tumhari qadr"></a>
-      <a class="steps__dot" href="waday.html" data-nav aria-label="Pann 6: Waday"></a>
-      <a class="steps__dot" href="dua.html" data-nav aria-label="Pann 7: Dua" aria-current="page"></a>
+      <a class="steps__dot" href="dua.html" data-nav aria-label="Pann 6: Dua" aria-current="page"></a>
     </nav>
     <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="Awaaz chaloo karein">
       <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -54,15 +212,15 @@
     </button>
   </header>
 
-  <!-- 07 · Dua -->
+  <!-- 06 · Dua -->
   <main class="page">
     <div class="floaters" aria-hidden="true"></div>
     <section class="chapter chapter--dua" aria-labelledby="dua-title">
       <div class="wrap dua__wrap">
-        <p class="chip" data-anim style="--i:0"><b>07</b><i></i> Meri dua, tumhare liye</p>
+        <p class="chip" data-anim style="--i:0"><b>06</b><i></i> Meri dua, tumhare liye</p>
 
         <h1 class="dua__title" id="dua-title" data-anim style="--i:1">
-          <span>Naya saal</span>
+          <span data-kinetic>Naya saal</span>
           <em>mubarak ho,</em>
           <em class="dua__name">meri jaan</em>
         </h1>

@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ek chhoti si maafi — dil se</title>
   <meta name="description" content="Ek khat, jo dil se likha gaya — ek chhoti si maafi aur ek nayi shuruaat ke liye.">
-  <meta name="theme-color" content="#08040f">
+  <meta name="theme-color" content="#170a36">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd08a'/%3E%3Cstop offset='.5' stop-color='%23ff6a55'/%3E%3Cstop offset='1' stop-color='%23ff3e8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2308040f'/%3E%3Cpath d='M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36b'/%3E%3Cstop offset='.5' stop-color='%23ff7a3d'/%3E%3Cstop offset='1' stop-color='%23ff3d8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23170a36'/%3E%3Cpath d='M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/newyear.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body data-page="maafi" data-mood="maafi">
@@ -27,6 +28,123 @@
     <symbol id="i-heart" viewBox="0 0 32 29">
       <path d="M16 29S0 19.4 0 9.4C0 4.2 4.1 0 9.2 0 12 0 14.6 1.3 16 3.4 17.4 1.3 20 0 22.8 0 27.9 0 32 4.2 32 9.4 32 19.4 16 29 16 29Z"/>
     </symbol>
+    <!-- Happy New Year backdrop symbols -->
+    <defs>
+      <radialGradient id="nyBurstGlow">
+        <stop offset="0" stop-color="#fff6dc" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#ffd98a" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nyLanG" cx="50%" cy="68%" r="64%">
+        <stop offset="0" stop-color="#fff8d6"/><stop offset=".34" stop-color="#ffd166"/><stop offset=".72" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9432f"/>
+      </radialGradient>
+      <radialGradient id="nyFlameG" cx="50%" cy="72%" r="62%">
+        <stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd35a"/><stop offset="1" stop-color="#ff7a1f"/>
+      </radialGradient>
+      <radialGradient id="nyDiyaGlow">
+        <stop offset="0" stop-color="#ffd36b" stop-opacity=".62"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nyMariG" cx="36%" cy="32%" r="72%">
+        <stop offset="0" stop-color="#fff0a8"/><stop offset=".42" stop-color="#ffc233"/><stop offset=".82" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e65a14"/>
+      </radialGradient>
+      <path id="nyStampPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+      <g id="nyToranHalf">
+        <path d="M0 6 Q80 112 160 10" fill="none" stroke="#2f7a4a" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="12" cy="24" rx="7" ry="2.6" fill="#3c8f55" transform="rotate(40 12 24)"/>
+        <ellipse cx="34" cy="47" rx="7" ry="2.6" fill="#2f7a4a" transform="rotate(30 34 47)"/>
+        <ellipse cx="126" cy="50" rx="7" ry="2.6" fill="#2f7a4a" transform="rotate(-32 126 50)"/>
+        <ellipse cx="148" cy="28" rx="7" ry="2.6" fill="#3c8f55" transform="rotate(-42 148 28)"/>
+        <g>
+          <circle cx="8" cy="16" r="10" fill="url(#nyMariG)"/>
+          <circle cx="19.2" cy="28.4" r="10.5" fill="#ffb627"/>
+          <circle cx="32" cy="40.1" r="11" fill="url(#nyMariG)"/>
+          <circle cx="44.8" cy="49.1" r="10" fill="#ff9a2e"/>
+          <circle cx="57.6" cy="55.4" r="10.5" fill="url(#nyMariG)"/>
+          <circle cx="70.4" cy="59" r="11" fill="#ffcf4d"/>
+          <circle cx="80" cy="60.4" r="11.5" fill="url(#nyMariG)"/>
+          <circle cx="94" cy="58.8" r="10.5" fill="#ff9a2e"/>
+          <circle cx="106" cy="55" r="10.5" fill="url(#nyMariG)"/>
+          <circle cx="118" cy="49.2" r="10" fill="#ffb627"/>
+          <circle cx="132" cy="39.4" r="11" fill="url(#nyMariG)"/>
+          <circle cx="145.6" cy="26.8" r="10" fill="#ff9a2e"/>
+          <circle cx="155.2" cy="15.9" r="10.5" fill="#ffcf4d"/>
+        </g>
+        <g>
+          <circle cx="25.6" cy="46" r="8" fill="#ff9a2e"/>
+          <circle cx="44" cy="58" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="63" cy="65" r="8" fill="#ffb627"/>
+          <circle cx="88" cy="69" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="106" cy="63.5" r="8" fill="#ffcf4d"/>
+          <circle cx="122" cy="55" r="8.5" fill="url(#nyMariG)"/>
+          <circle cx="139.5" cy="39.5" r="8" fill="#ffb627"/>
+        </g>
+        <path d="M80 72 Q83 80 80 87" fill="none" stroke="#2f7a4a" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="73.5" cy="79" rx="6.5" ry="2.8" fill="#3c8f55" transform="rotate(28 73.5 79)"/>
+        <ellipse cx="86.5" cy="79" rx="6.5" ry="2.8" fill="#2f7a4a" transform="rotate(-28 86.5 79)"/>
+        <circle cx="80" cy="95" r="8.5" fill="url(#nyMariG)"/>
+        <circle cx="80" cy="110" r="7" fill="#ffb627"/>
+        <path d="M80 114 Q86.5 123 80 131 Q73.5 123 80 114 Z" fill="#ffd36b"/>
+      </g>
+      <g id="nyBuntingHalf">
+        <path d="M0 6 Q80 100 160 10" fill="none" stroke="#e9b85c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M3 22.5 L29 22.6 L17 58.5 Z" fill="#ffd36b"/>
+        <path d="M29 42.2 L55 42.6 L43 78.6 Z" fill="#ff6b45"/>
+        <path d="M55 52.2 L81 52.4 L69 88.4 Z" fill="#ff4d8d"/>
+        <path d="M81 52.4 L107 52.6 L95 88.6 Z" fill="#3ad6c2"/>
+        <path d="M107 43 L133 43.4 L121 79.4 Z" fill="#a98bff"/>
+        <path d="M133 24 L159 23.6 L147 59.6 Z" fill="#fff2dc"/>
+        <g fill="#fff6dc" opacity=".9">
+          <circle cx="16" cy="23" r="2.4"/><circle cx="42" cy="42.6" r="2.4"/><circle cx="68" cy="52.6" r="2.4"/><circle cx="94" cy="52.8" r="2.4"/><circle cx="120" cy="43.4" r="2.4"/><circle cx="146" cy="24.2" r="2.4"/>
+        </g>
+      </g>
+    </defs>
+    <symbol id="ny-burst" viewBox="-100 -100 200 200">
+      <circle r="64" fill="url(#nyBurstGlow)"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M48 0 L92 0 M0 48 L0 92 M-48 0 L-92 0 M0 -48 L0 -92 M34 34 L65 65 M-34 34 L-65 65 M-34 -34 L-65 -65 M34 -34 L65 -65" stroke-width="3.2"/>
+        <path d="M43 18 L69 29 M18 43 L29 69 M-18 43 L-29 69 M-43 18 L-69 29 M-43 -18 L-69 -29 M-18 -43 L-29 -69 M18 -43 L29 -69 M43 -18 L69 -29" stroke-width="2.4" opacity=".85"/>
+        <path d="M11 5 L31 13 M5 11 L13 31 M-5 11 L-13 31 M-11 5 L-31 13 M-11 -5 L-31 -13 M-5 -11 L-13 -31 M5 -11 L13 -31 M11 -5 L31 -13" stroke-width="2" opacity=".6"/>
+      </g>
+      <g fill="currentColor">
+        <circle r="5"/>
+        <circle cx="66" cy="27" r="2.7"/><circle cx="27" cy="66" r="2.7"/><circle cx="-27" cy="66" r="2.7"/><circle cx="-66" cy="27" r="2.7"/><circle cx="-66" cy="-27" r="2.7"/><circle cx="-27" cy="-66" r="2.7"/><circle cx="27" cy="-66" r="2.7"/><circle cx="66" cy="-27" r="2.7"/>
+      </g>
+    </symbol>
+    <symbol id="ny-lantern" viewBox="0 0 64 96">
+      <ellipse cx="32" cy="46" rx="30" ry="42" fill="url(#nyDiyaGlow)" opacity=".55"/>
+      <path d="M20 12 Q32 6 44 12 L57 64 Q32 77 7 64 Z" fill="url(#nyLanG)"/>
+      <path d="M20 12 Q32 6 44 12 L42 16 Q32 12 22 16 Z" fill="#fff0b8" opacity=".85"/>
+      <g fill="none" stroke="#a52a1c" stroke-opacity=".3" stroke-width="1.3">
+        <path d="M24 15 L14 64 M32 14 L32 68 M40 15 L50 64"/>
+      </g>
+      <ellipse cx="32" cy="66" rx="11" ry="3.6" fill="#fff3c4" opacity=".95"/>
+      <ellipse cx="32" cy="65" rx="4" ry="5.8" fill="#fffdf2"/>
+    </symbol>
+    <symbol id="ny-diya" viewBox="0 0 84 72">
+      <circle cx="42" cy="30" r="30" fill="url(#nyDiyaGlow)" opacity=".7"/>
+      <path d="M8 44 Q42 58 76 44 Q69 63 42 66 Q15 63 8 44 Z" fill="#9c3d1c"/>
+      <path d="M8 44 Q42 33 76 44 Q42 53 8 44 Z" fill="#cf6429"/>
+      <path d="M14 44 Q42 52 70 44" fill="none" stroke="#ffd36b" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#ffd36b" opacity=".8">
+        <circle cx="24" cy="46.5" r="1.5"/><circle cx="34" cy="48.5" r="1.5"/><circle cx="42" cy="49" r="1.5"/><circle cx="50" cy="48.5" r="1.5"/><circle cx="60" cy="46.5" r="1.5"/>
+      </g>
+      <path d="M42 18 Q53 33 46 42 Q41 47 34 42 Q27 34 42 18 Z" fill="url(#nyFlameG)"/>
+      <path d="M42 29 Q46.5 35.5 43.6 40 Q41.5 42.3 38.6 39.8 Q35.2 36 42 29 Z" fill="#fffbe9" opacity=".9"/>
+    </symbol>
+    <symbol id="ny-toran" viewBox="0 0 320 132">
+      <use href="#nyToranHalf"/>
+      <use href="#nyToranHalf" transform="translate(320 0) scale(-1 1)"/>
+    </symbol>
+    <symbol id="ny-bunting" viewBox="0 0 320 120">
+      <use href="#nyBuntingHalf"/>
+      <use href="#nyBuntingHalf" transform="translate(320 0) scale(-1 1)"/>
+    </symbol>
+    <symbol id="ny-stamp" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 5.2" opacity=".7"/>
+      <circle cx="100" cy="100" r="61" fill="none" stroke="currentColor" stroke-width="1" opacity=".42"/>
+      <text><textPath href="#nyStampPath" startOffset="0" textLength="464" lengthAdjust="spacing">HAPPY NEW YEAR ✦ <tspan data-year>2027</tspan> ✦ HAPPY NEW YEAR ✦ <tspan data-year>2027</tspan> ✦</textPath></text>
+      <path d="M100 80 L103.9 96.1 L120 100 L103.9 103.9 L100 120 L96.1 103.9 L80 100 L96.1 96.1 Z" fill="currentColor"/>
+    </symbol>
   </svg>
 
   <div class="bg bg--calm" aria-hidden="true">
@@ -36,6 +154,56 @@
     <span class="bg__grid"></span>
     <span class="bg__glow"></span>
     <span class="bg__noise"></span>
+
+    <!-- Happy New Year animated backdrop: a sunlit New Year morning (newyear.css) -->
+    <div class="ny ny--maafi" aria-hidden="true">
+      <span class="ny__rays ny__rays--a"></span>
+      <span class="ny__rays ny__rays--b"></span>
+
+      <span class="ny__sign">Happy <em>New Year</em></span>
+
+      <div class="ny__bursts">
+        <svg class="ny-boom" style="--x:7%;--y:24%;--s:clamp(7rem,11vw,11rem);--c:#ff8a5c;--dur:10.5s;--dl:-2.4s;--r0:-12deg;--o:0.42" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:93%;--y:28%;--s:clamp(6rem,9vw,9rem);--c:#ffb13b;--dur:12s;--dl:-6.5s;--r0:16deg;--o:0.4" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:6%;--y:78%;--s:clamp(6rem,8.5vw,8.5rem);--c:#ff6b9a;--dur:11.2s;--dl:-8.6s;--r0:6deg;--o:0.34" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+        <svg class="ny-boom" style="--x:95%;--y:76%;--s:clamp(5.5rem,8vw,8rem);--c:#22b8a6;--dur:12.5s;--dl:-4.2s;--r0:-6deg;--o:0.34" viewBox="-100 -100 200 200"><use href="#ny-burst"/></svg>
+      </div>
+
+      <svg class="ny-stamp ny-stamp--maafi" style="--x:89%;--y:63%;--s:clamp(5.5rem,9vw,8.5rem);--o:0.6;--sc:rgba(198,66,38,.65);--dur:44s" viewBox="0 0 200 200" aria-hidden="true"><use href="#ny-stamp"/></svg>
+
+      <span class="ny-bunting ny-bunting--l" style="--s:clamp(9rem,19vw,18rem);--dur:9s;--dl:-3s"><svg viewBox="0 0 320 120"><use href="#ny-bunting"/></svg></span>
+      <span class="ny-bunting ny-bunting--r" style="--s:clamp(9rem,19vw,18rem);--dur:10.5s;--dl:-7s"><svg viewBox="0 0 320 120"><use href="#ny-bunting"/></svg></span>
+
+      <span class="ny__conf">
+        <i class="ny-conf ny-conf--long" style="--x:4.7%;--s:0.43rem;--c:#ffb13b;--dur:13.4s;--dl:-3.5s;--sw:-1.1vw;--r0:346deg;--turns:205deg;--park:24vh;--o:0.59"></i>
+        <i class="ny-conf ny-conf--long" style="--x:10.6%;--s:0.44rem;--c:#ff9a6a;--dur:14.7s;--dl:-9.5s;--sw:1.3vw;--r0:135deg;--turns:319deg;--park:69vh;--o:0.59"></i>
+        <i class="ny-conf" style="--x:14.9%;--s:0.57rem;--c:#ff5a9a;--dur:16.3s;--dl:-1.8s;--sw:1.6vw;--r0:91deg;--turns:304deg;--park:40vh;--o:0.54"></i>
+        <i class="ny-conf" style="--x:21.6%;--s:0.43rem;--c:#ff7a4d;--dur:17.8s;--dl:-12.5s;--sw:-0.4vw;--r0:143deg;--turns:396deg;--park:16vh;--o:0.72"></i>
+        <i class="ny-conf" style="--x:24.5%;--s:0.46rem;--c:#2cc4b0;--dur:17.2s;--dl:-13.5s;--sw:0.3vw;--r0:210deg;--turns:217deg;--park:54vh;--o:0.65"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:30.8%;--s:0.42rem;--c:#ffd36b;--dur:13.8s;--dl:-12.5s;--sw:1.8vw;--r0:285deg;--turns:407deg;--park:29vh;--o:0.66"></i>
+        <i class="ny-conf ny-conf--long" style="--x:34.7%;--s:0.36rem;--c:#ffb13b;--dur:17.7s;--dl:-8.1s;--sw:-2.2vw;--r0:243deg;--turns:242deg;--park:67vh;--o:0.67"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:43.4%;--s:0.36rem;--c:#ff9a6a;--dur:11.2s;--dl:-11.0s;--sw:0.1vw;--r0:104deg;--turns:306deg;--park:45vh;--o:0.76"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:48.7%;--s:0.50rem;--c:#ff5a9a;--dur:17.9s;--dl:-12.8s;--sw:1.2vw;--r0:44deg;--turns:230deg;--park:10vh;--o:0.53"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:54.4%;--s:0.34rem;--c:#ff7a4d;--dur:12.0s;--dl:-6.1s;--sw:1.0vw;--r0:121deg;--turns:287deg;--park:54vh;--o:0.69"></i>
+        <i class="ny-conf" style="--x:58.0%;--s:0.37rem;--c:#2cc4b0;--dur:13.3s;--dl:-10.4s;--sw:-1.8vw;--r0:331deg;--turns:385deg;--park:30vh;--o:0.68"></i>
+        <i class="ny-conf ny-conf--dot" style="--x:65.1%;--s:0.59rem;--c:#ffd36b;--dur:16.3s;--dl:-6.1s;--sw:1.8vw;--r0:171deg;--turns:435deg;--park:74vh;--o:0.52"></i>
+        <i class="ny-conf" style="--x:68.8%;--s:0.57rem;--c:#ffb13b;--dur:14.4s;--dl:-13.5s;--sw:-0.6vw;--r0:93deg;--turns:350deg;--park:57vh;--o:0.70"></i>
+        <i class="ny-conf" style="--x:72.9%;--s:0.34rem;--c:#ff9a6a;--dur:14.7s;--dl:-6.3s;--sw:0.4vw;--r0:80deg;--turns:396deg;--park:27vh;--o:0.72"></i>
+        <i class="ny-conf" style="--x:78.7%;--s:0.50rem;--c:#ff5a9a;--dur:17.6s;--dl:-8.8s;--sw:-1.7vw;--r0:160deg;--turns:459deg;--park:74vh;--o:0.77"></i>
+        <i class="ny-conf" style="--x:83.3%;--s:0.58rem;--c:#ff7a4d;--dur:17.1s;--dl:-11.8s;--sw:-0.5vw;--r0:170deg;--turns:217deg;--park:43vh;--o:0.69"></i>
+        <i class="ny-conf" style="--x:89.8%;--s:0.38rem;--c:#2cc4b0;--dur:11.8s;--dl:-6.9s;--sw:0.0vw;--r0:359deg;--turns:419deg;--park:17vh;--o:0.74"></i>
+        <i class="ny-conf" style="--x:97.0%;--s:0.44rem;--c:#ffd36b;--dur:16.3s;--dl:-5.9s;--sw:-2.6vw;--r0:328deg;--turns:445deg;--park:61vh;--o:0.78"></i>
+      </span>
+
+      <i class="ny-spark" style="--x:18%;--y:16%;--s:0.9rem;--c:#ff8a3d;--dur:3.6s;--dl:-0.6s">✦</i>
+      <i class="ny-spark" style="--x:82%;--y:12%;--s:1.05rem;--c:#ffb13b;--dur:4.2s;--dl:-1.8s">✦</i>
+      <i class="ny-spark" style="--x:10%;--y:52%;--s:0.8rem;--c:#ff5a9a;--dur:3.9s;--dl:-2.7s">✦</i>
+      <i class="ny-spark" style="--x:91%;--y:48%;--s:0.95rem;--c:#2cc4b0;--dur:4.4s;--dl:-0.9s">✦</i>
+      <i class="ny-spark" style="--x:24%;--y:86%;--s:0.85rem;--c:#ff8a3d;--dur:3.7s;--dl:-3.1s">✦</i>
+      <i class="ny-spark" style="--x:76%;--y:88%;--s:1rem;--c:#ff5a9a;--dur:4.1s;--dl:-1.4s">✦</i>
+      <i class="ny-spark" style="--x:48%;--y:8%;--s:0.75rem;--c:#ffb13b;--dur:3.5s;--dl:-2.2s">✦</i>
+      <i class="ny-spark" style="--x:66%;--y:58%;--s:0.7rem;--c:#2cc4b0;--dur:4.6s;--dl:-3.6s">✦</i>
+    </div>
   </div>
 
   <header class="topbar">
@@ -45,11 +213,10 @@
     <nav class="steps" aria-label="Panno ki fehrist">
       <a class="steps__dot" href="index.html" data-nav aria-label="Pann 1: Shuruaat"></a>
       <a class="steps__dot" href="naya-saal.html" data-nav aria-label="Pann 2: Naya Saal"></a>
-      <a class="steps__dot" href="hamari-kahani.html" data-nav aria-label="Pann 3: Hamari kahani"></a>
+      <a class="steps__dot" href="shak.html" data-nav aria-label="Pann 3: Ek sachi baat"></a>
       <a class="steps__dot" href="maafi.html" data-nav aria-label="Pann 4: Maafi" aria-current="page"></a>
       <a class="steps__dot" href="qadr.html" data-nav aria-label="Pann 5: Tumhari qadr"></a>
-      <a class="steps__dot" href="waday.html" data-nav aria-label="Pann 6: Waday"></a>
-      <a class="steps__dot" href="dua.html" data-nav aria-label="Pann 7: Dua"></a>
+      <a class="steps__dot" href="dua.html" data-nav aria-label="Pann 6: Dua"></a>
     </nav>
     <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="Awaaz chaloo karein">
       <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -65,8 +232,9 @@
           <p class="chip rv" style="--d:0s"><b>04</b><i></i> Dil se ek maafi</p>
           <h1 class="h2 rv" id="ch-title" style="--d:.06s">Ek baat, jo <em class="grad-text">dil mein reh gayi</em></h1>
           <p class="lead rv" style="--d:.12s">
-            Kuch baatein keh deni chahiye, warna woh khamoshi ban kar rishton par bojh lagti hain.
-            Ye khat sirf tumhare liye hai — bina kisi bahane ke.
+            Pichhle pann par maine apna shak maana. Ye pann us shak ke har zakhm ki maafi hai —
+            kuch baatein keh deni chahiye, warna woh khamoshi ban kar dilon par bojh lagti hain.
+            Ye khat sirf tumhare liye hai, bina kisi bahane ke.
           </p>
         </header>
 
@@ -82,24 +250,32 @@
 
           <p class="letter__lead">
             Mujhe pata hai, main hamesha woh insaan nahi ban paata jis ke tum haqdaar ho.
-            Kabhi jaldbaazi mein woh keh deta hoon jo nahi kehna chahiye tha.
+            Kabhi jaldbaazi mein woh keh deta hoon jo nahi kehna chahiye tha — aur kabhi apne shak se
+            tumhe woh dukh deta hoon jis ki tum kabhi haqdaar nahi thi.
           </p>
 
           <div class="letter__body">
             <p>
               Jis din tumhari aankhon mein woh udasi dekhi, mujhe samajh aa gaya ke meri ek chhoti si
-              laparwahi tumhe kitna bada dukh de sakti hai. Main us baat par sharminda hoon — aur usse
-              bhi zyada is baat par ke tumhe woh sehna pada.
+              laparwahi ya ek bewajah ka sawal tumhe kitna bada dukh de sakta hai. Main us baat par
+              sharminda hoon — aur us se bhi zyada is baat par ke tumhe woh sehna pada.
+            </p>
+            <p>
+              Meri maafi kisi ek baat ki nahi hai. Ye us har dafa ki maafi hai jab maine tumhari mohabbat
+              ko sawal banaya, tumhari khamoshi ko jurm samjha, aur tumhe khud ko be-gunah saabit karna
+              pada. Tumhe mere liye kuch saabit nahi karna tha — tumhe sirf meri hona tha, aur tum
+              hamesha sirf meri rahi ho.
             </p>
             <p>
               Main ye nahi kahoonga ke “aage se aisa nahi hoga”, kyunke waade lafzon se nahi, roz ke
-              chhote chhote kaam se saabit hote hain. Main sirf itna kahoonga: main tumhe sunna seekh
-              raha hoon, samajhne ki koshish kar raha hoon, aur tumhare dil ka khayal rakhna meri
-              zimmedari hai.
+              chhote chhote kaam se saabit hote hain. Magar itna zaroor kahoonga: ab jab bhi mera dil
+              sawal uthayega, main usay tum tak nahi pahunchne doonga. Main tumhe sunna seekh raha hoon,
+              samajhne ki koshish kar raha hoon, aur tumhare dil ki hifazat karna meri zimmedari hai.
             </p>
             <p>
               Tumhe naraz hone ka poora haq hai. Magar agar ek chhota sa mauqa do, to main tumhe dobara
-              woh ehsaas dilana chahta hoon jis ke tum haqdaar ho — sukoon, izzat, aur bepanah mohabbat.
+              woh ehsaas dilana chahta hoon jis ke tum haqdaar ho — sukoon, izzat, aur bepanah mohabbat,
+              jis mein koi shak na ho.
             </p>
           </div>
 
@@ -111,8 +287,9 @@
 
         <p class="maafi__after rv" style="--d:.12s">Narazgi bhi tumhari, maafi bhi tumhari — magar mohabbat meri taraf se hamesha.</p>
 
+        <p class="tease rv">Agle pann par hai tumhari qadr — kyunke tum is se bhi zyada ho.</p>
         <nav class="pagenav" aria-label="Aage pichhe ke pann">
-          <a class="pagenav__back" href="hamari-kahani.html" data-nav>
+          <a class="pagenav__back" href="shak.html" data-nav>
             <svg width="1.15em" height="1.15em" aria-hidden="true"><use href="#i-arrow-left"/></svg>
             Pichhla pann
           </a>
