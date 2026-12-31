@@ -13,12 +13,12 @@
   const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 
   const PALETTES = {
-    gold: ['#fff0d2', '#ffd08a', '#ffb35c', '#fff7e6'],
-    rose: ['#ffd3de', '#ff8fb0', '#ffe9ef', '#ff5f93'],
-    aurora: ['#ffd08a', '#ff8a7a', '#ff5fa2', '#c79bff', '#fff2dc', '#ffb86b'],
-    mixed: ['#ffd08a', '#ff8fb0', '#fff2dc', '#ff7a6a', '#c79bff', '#ffb86b']
+    gold: ['#fff3cf', '#ffd36b', '#ffb13b', '#fff8e8'],
+    rose: ['#ffd3de', '#ff8fb0', '#ffe9ef', '#ff4d8d'],
+    aurora: ['#ffe07a', '#ff9a5a', '#ff5fa2', '#8fe6d8', '#fff2dc', '#b99bff'],
+    mixed: ['#ffe07a', '#ff8fb0', '#fff2dc', '#ff7a5a', '#8fe6d8', '#c79bff']
   };
-  const CONFETTI_COLORS = ['#ffd08a', '#ff6a55', '#ff3e8f', '#8c5bff', '#fff2dc', '#ffb86b'];
+  const CONFETTI_COLORS = ['#ffd36b', '#ff6b45', '#ff4d8d', '#8a5cff', '#1fc8b3', '#fff2dc'];
 
   let W = 0, H = 0, dpr = 1;
   let running = false, rafId = 0, lastT = 0;

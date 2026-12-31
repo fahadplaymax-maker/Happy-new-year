@@ -1,0 +1,394 @@
+/* ==========================================================================
+   newyear.css — animated "Happy New Year" backdrop for all six pages
+   A festive sky layer inside .bg: fireworks, sky lanterns, diyas, marigold
+   torans, party bunting, falling confetti, rotating "Happy New Year" stamps
+   and giant gradient "Happy New Year" lettering. Every page composes its own
+   version, so each pann has a different celebration behind it.
+   • purely decorative (aria-hidden, pointer-events: none)
+   • only transform / translate / opacity / background-position animate
+   • the base styles are the full static composition, so reduced motion
+     simply switches the animations off and keeps the pretty picture
+   ========================================================================== */
+
+.ny {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --ny-gold: #ffd36b;
+  --ny-amber: #ffb13b;
+  --ny-rose: #ff6b9a;
+  --ny-coral: #ff8a5c;
+  --ny-teal: #7ce8da;
+  --ny-violet: #b99bff;
+  --ny-ivory: #fff2dc;
+}
+
+/* ---------- Big gradient "Happy New Year" background lettering ---------- */
+.ny__sign {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 48%);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  display: block;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs, clamp(4.2rem, 15.5vw, 15rem));
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background-image: var(--sg, linear-gradient(100deg, #ffe7a6 0%, #ffc94d 18%, #ff8a5c 40%, #ff5a9a 60%, #b99bff 82%, #7ce8da 100%));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--o, 0.24);
+  user-select: none;
+  animation: nySignPan 12s ease-in-out infinite alternate, nySignFloat 9s ease-in-out infinite alternate;
+  will-change: background-position, translate;
+}
+.ny__sign em {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.16em;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  padding-right: 0.06em;
+}
+.ny__sign--line { letter-spacing: -0.035em; }
+.ny__sign--line em { display: inline; font-size: 1.08em; letter-spacing: -0.01em; }
+@keyframes nySignPan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes nySignFloat { from { translate: 0 -0.4rem; } to { translate: 0 0.55rem; } }
+
+/* ---------- Fireworks bursts (SVG symbol #ny-burst) ---------- */
+.ny__bursts { position: absolute; inset: 0; }
+.ny-boom {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 30%);
+  width: var(--s, 14rem);
+  height: var(--s, 14rem);
+  translate: -50% -50%;
+  color: var(--c, var(--ny-gold));
+  opacity: var(--o, 0.75);
+  transform: rotate(var(--r0, 0deg)) scale(0.92);
+  overflow: visible;
+  animation: nyBoom var(--dur, 8s) cubic-bezier(0.25, 0.6, 0.3, 1) var(--dl, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes nyBoom {
+  0%        { transform: rotate(var(--r0, 0deg)) scale(0.08); opacity: 0; }
+  5%        { opacity: 0; }
+  13%       { opacity: var(--o, 0.75); transform: rotate(calc(var(--r0, 0deg) + 9deg)) scale(0.64); }
+  27%       { opacity: var(--o, 0.75); transform: rotate(calc(var(--r0, 0deg) + 20deg)) scale(1); }
+  62%       { opacity: calc(var(--o, 0.75) * 0.4); transform: rotate(calc(var(--r0, 0deg) + 32deg)) scale(1.13); }
+  82%, 100% { opacity: 0; transform: rotate(calc(var(--r0, 0deg) + 38deg)) scale(1.2); }
+}
+
+/* ---------- Rotating "HAPPY NEW YEAR ✦ 2027" stamp (SVG symbol #ny-stamp) ---------- */
+.ny-stamp {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--s, 16rem);
+  height: var(--s, 16rem);
+  translate: -50% -50%;
+  color: var(--sc, rgba(255, 211, 107, 0.55));
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-size: 12.4px;
+  font-weight: 700;
+  opacity: var(--o, 0.7);
+  overflow: visible;
+  animation: nySpin var(--dur, 34s) linear infinite;
+  will-change: transform;
+}
+@keyframes nySpin { to { transform: rotate(360deg); } }
+
+/* ---------- Sky lanterns rising (SVG symbol #ny-lantern) ---------- */
+.ny-lantern {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -14vh;
+  width: var(--s, 3rem);
+  opacity: var(--o, 0.85);
+  transform: translateY(calc(var(--up, 44vh) * -1));
+  animation: nyLantern var(--dur, 26s) linear var(--dl, 0s) infinite;
+  will-change: transform, opacity;
+}
+.ny-lantern svg { width: 100%; height: auto; overflow: visible; }
+@keyframes nyLantern {
+  0%   { transform: translate3d(0, 12vh, 0) rotate(-4deg) scale(0.86); opacity: 0; }
+  8%   { opacity: var(--o, 0.85); }
+  30%  { transform: translate3d(var(--sway, 2.5vw), -36vh, 0) rotate(3deg) scale(1); }
+  62%  { transform: translate3d(calc(var(--sway, 2.5vw) * -0.65), -82vh, 0) rotate(-2.5deg) scale(1.02); opacity: var(--o, 0.85); }
+  90%  { opacity: calc(var(--o, 0.85) * 0.65); }
+  100% { transform: translate3d(calc(var(--sway, 2.5vw) * 0.5), -132vh, 0) rotate(2deg) scale(1.06); opacity: 0; }
+}
+
+/* ---------- Diyas glowing along the bottom (SVG symbol #ny-diya) ---------- */
+.ny-diya {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: var(--y, 1.2%);
+  width: var(--s, 4rem);
+  opacity: var(--o, 0.95);
+  transform-origin: 50% 100%;
+  animation: nyDiyaBob var(--dur, 5.4s) ease-in-out var(--dl, 0s) infinite alternate;
+  will-change: transform;
+}
+.ny-diya svg { position: relative; width: 100%; height: auto; overflow: visible; }
+.ny-diya::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 205, 100, 0.42) 0%, transparent 72%);
+  animation: nyGlow 2.8s ease-in-out var(--dl, 0s) infinite alternate;
+  will-change: opacity, transform;
+}
+@keyframes nyDiyaBob {
+  from { transform: translateY(0) rotate(-1.6deg); }
+  to { transform: translateY(-0.42rem) rotate(1.6deg); }
+}
+@keyframes nyGlow {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+/* ---------- Hanging garlands: marigold toran / party bunting ---------- */
+.ny-toran,
+.ny-bunting {
+  position: absolute;
+  top: 3.1rem;
+  width: var(--s, clamp(9rem, 19vw, 18rem));
+  transform-origin: 50% 0%;
+  animation: nySwing var(--dur, 9s) ease-in-out var(--dl, 0s) infinite alternate;
+  will-change: transform;
+}
+.ny-toran svg,
+.ny-bunting svg { width: 100%; height: auto; overflow: visible; }
+.ny-toran--l,
+.ny-bunting--l { left: var(--edge, -0.7rem); }
+.ny-toran--r,
+.ny-bunting--r { right: var(--edge, -0.7rem); animation-direction: alternate-reverse; }
+@keyframes nySwing {
+  from { transform: rotate(-1.3deg); }
+  to { transform: rotate(1.3deg); }
+}
+
+/* ---------- Falling confetti ---------- */
+.ny__conf { position: absolute; inset: 0; }
+.ny-conf {
+  position: absolute;
+  left: var(--x, 50%);
+  top: -10vh;
+  width: var(--s, 0.5rem);
+  height: calc(var(--s, 0.5rem) * 1.7);
+  border-radius: 2px;
+  background: var(--c, var(--ny-gold));
+  opacity: var(--o, 0.7);
+  transform: translate3d(0, var(--park, 40vh), 0) rotate(var(--r0, 24deg));
+  animation: nyFall var(--dur, 13s) linear var(--dl, 0s) infinite;
+  will-change: transform, opacity;
+}
+.ny-conf--dot { height: var(--s, 0.5rem); border-radius: 50%; }
+.ny-conf--long { height: calc(var(--s, 0.5rem) * 2.7); border-radius: 999px; }
+@keyframes nyFall {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r0, 24deg)); opacity: 0; }
+  7%   { opacity: var(--o, 0.7); }
+  50%  { transform: translate3d(var(--sw, 2vw), 62vh, 0) rotate(calc(var(--r0, 24deg) + var(--turns, 240deg) * 0.5)); }
+  88%  { opacity: var(--o, 0.7); }
+  100% { transform: translate3d(calc(var(--sw, 2vw) * -0.55), 124vh, 0) rotate(calc(var(--r0, 24deg) + var(--turns, 240deg))); opacity: 0; }
+}
+
+/* ---------- Twinkling sparkles (✦) ---------- */
+.ny-spark {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  margin: -0.5em 0 0 -0.5em;
+  font-style: normal;
+  font-size: var(--s, 0.9rem);
+  line-height: 1;
+  color: var(--c, #ffd36b);
+  text-shadow: 0 0 10px var(--c, #ffd36b);
+  opacity: 0.7;
+  animation: nyTwinkle var(--dur, 3.8s) ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes nyTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.15) rotate(30deg); }
+}
+
+/* ---------- Rotating sun rays (light morning pages) ---------- */
+.ny__rays {
+  position: absolute;
+  width: 124vmax;
+  height: 124vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 170, 62, 0.3) 0deg 4.5deg, transparent 4.5deg 17deg);
+  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 70%);
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 70%);
+  opacity: 0.72;
+  animation: nySpin 150s linear infinite;
+  will-change: transform;
+}
+.ny__rays--a { top: -86vmax; right: -58vmax; }
+.ny__rays--b {
+  bottom: -90vmax;
+  left: -60vmax;
+  width: 112vmax;
+  height: 112vmax;
+  opacity: 0.46;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 122, 120, 0.26) 0deg 5deg, transparent 5deg 19deg);
+  animation-duration: 190s;
+  animation-direction: reverse;
+}
+
+/* ---------- Crescent moon ---------- */
+.ny-moon {
+  position: absolute;
+  left: var(--x, 8%);
+  top: var(--y, 14%);
+  width: var(--s, 6rem);
+  height: var(--s, 6rem);
+  border-radius: 50%;
+  box-shadow: inset calc(var(--s, 6rem) * -0.25) calc(var(--s, 6rem) * -0.08) 0 0 rgba(255, 236, 178, 0.8);
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 0 20px rgba(255, 214, 120, 0.5));
+  opacity: 0.9;
+  animation: nyMoonFloat 9s ease-in-out infinite alternate;
+  will-change: translate;
+}
+@keyframes nyMoonFloat { from { translate: 0 -0.35rem; } to { translate: 0 0.45rem; } }
+
+/* ---------- Shooting stars ---------- */
+.ny-shoot {
+  position: absolute;
+  left: var(--x, 70%);
+  top: var(--y, 12%);
+  width: var(--len, 11rem);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 244, 214, 0.85) 18%, rgba(255, 244, 214, 0) 100%);
+  opacity: 0;
+  transform: rotate(var(--a, -20deg)) translate3d(0, 0, 0);
+  animation: nyShoot var(--dur, 11s) ease-in var(--dl, 0s) infinite;
+  will-change: transform, opacity;
+}
+.ny-shoot::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: -0.21rem;
+  border-radius: 50%;
+  background: #fff8e2;
+  box-shadow: 0 0 12px 3px rgba(255, 220, 150, 0.85);
+}
+@keyframes nyShoot {
+  0%, 70% { transform: rotate(var(--a, -20deg)) translate3d(0, 0, 0); opacity: 0; }
+  74% { opacity: 1; }
+  90% { transform: rotate(var(--a, -20deg)) translate3d(var(--d, -40vw), 0, 0); opacity: 0; }
+  100% { transform: rotate(var(--a, -20deg)) translate3d(var(--d, -40vw), 0, 0); opacity: 0; }
+}
+
+/* ==========================================================================
+   Per-page compositions
+   ========================================================================== */
+
+/* 01 · Home — "Happy New Year" poster header, bunting, lanterns, fireworks */
+.ny--home .ny__sign { --y: 6.5rem; --fs: clamp(2.2rem, 6.6vw, 6.2rem); --o: 0.56; --rot: -1.4deg; }
+
+/* 02 · Naya Saal — midnight finale: giant spinning wish ring + bursts */
+.ny--reveal .ny__sign {
+  --y: 5.5rem;
+  --fs: clamp(2rem, 5.6vw, 5rem);
+  --o: 0.62;
+  --sg: linear-gradient(100deg, #fff3c9 0%, #ffd36b 26%, #ff8a5c 52%, #ff6b9a 76%, #ffe7a6 100%);
+}
+
+/* 03 · Shak — a quiet New Year night that warms into dawn (uses --warm) */
+.ny--shak .ny__sign {
+  left: auto;
+  right: clamp(1.1rem, 5vw, 4.8rem);
+  top: clamp(6.4rem, 14vh, 9rem);
+  transform: rotate(-4deg);
+  text-align: right;
+  --fs: clamp(2.1rem, 4.8vw, 4.6rem);
+  --o: 0.34;
+  --sg: linear-gradient(100deg, #dfe9ff 0%, #ffd9e8 40%, #ffd36b 76%, #ffb08a 100%);
+  opacity: calc(var(--o) + var(--warm, 0) * 0.24);
+}
+.ny--shak .ny__bursts { opacity: calc(1 - var(--warm, 0) * 0.72); }
+
+/* 04 · Maafi — sunlit New Year morning: rays, bunting, warm confetti */
+.ny--maafi .ny__sign {
+  --y: 12%;
+  --fs: clamp(2.5rem, 11vw, 10.4rem);
+  --o: 0.2;
+  --rot: -3deg;
+  --sg: linear-gradient(100deg, #e8452c 0%, #f08a1d 28%, #d81b60 58%, #ff8a3d 82%, #e8452c 100%);
+  animation-duration: 11s, 10s;
+}
+
+/* 05 · Qadr — festive bazaar: marigold torans, glowing diyas, fireworks */
+.ny--qadr .ny__sign { --y: 46%; --fs: clamp(4rem, 15vw, 14.5rem); --o: 0.2; --rot: -2deg; }
+
+/* 06 · Dua — wishes on the New Year sky: calligraphy, lanterns, crescent */
+.ny--dua .ny__sign {
+  top: 5.1rem;
+  --fs: clamp(1.35rem, 2.7vw, 2.15rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  --o: 0.88;
+  --sg: linear-gradient(100deg, #fff3c9 0%, #ffd36b 32%, #ff9a8a 64%, #ff9fc4 100%);
+  animation-duration: 9s, 7s;
+}
+.ny--dua .ny__sign em { display: inline; font-size: 1em; letter-spacing: 0; }
+
+/* ---------- Smaller screens: keep the stage airy ---------- */
+@media (max-width: 1180px) {
+  .ny-stamp--maafi { display: none; }
+}
+@media (max-width: 1024px) {
+  .ny-stamp--home-b { display: none; }
+}
+@media (max-width: 760px) {
+  .ny-stamp--home { display: none; }
+  .ny--home .ny__sign { --y: 8.4rem; --fs: clamp(1.6rem, 7.6vw, 2.2rem); --o: 0.64; }
+  .ny--reveal .ny__sign { --y: 4.9rem; --fs: clamp(1.5rem, 6.4vw, 2.3rem); }
+  .ny--shak .ny__sign { top: 4.75rem; right: 0.9rem; --fs: clamp(1.3rem, 5.4vw, 1.8rem); }
+  .ny--maafi .ny__sign { --y: 9.5%; --fs: clamp(2.1rem, 12vw, 4rem); --o: 0.16; }
+  .ny--qadr .ny__sign { --y: 40%; --fs: clamp(3rem, 15vw, 8rem); --o: 0.17; }
+  .ny--dua .ny__sign { top: 3.9rem; --fs: clamp(1.2rem, 5vw, 1.6rem); }
+  .ny__conf .ny-conf:nth-child(n + 13) { display: none; }
+  .ny-toran, .ny-bunting { top: 2.9rem; }
+}
+@media (max-width: 420px) {
+  .ny__conf .ny-conf:nth-child(n + 10) { display: none; }
+  .ny-lantern[style*='--x:95%'],
+  .ny-lantern[style*='--x:97%'],
+  .ny-lantern[style*='--x:93%'] { display: none; }
+}
+
+/* ---------- Reduced motion: static festive picture, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ny *,
+  .ny *::before,
+  .ny *::after { animation: none !important; }
+  .ny-shoot { display: none; }
+}

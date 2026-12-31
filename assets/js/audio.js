@@ -1,9 +1,21 @@
 /* ==========================================================================
-   audio.js — gentle generative ambience (Web Audio API, no audio files)
-   Warm pads (Fmaj9 · Dm9 · Bbmaj9 · Cadd9) + sparse music-box arpeggio +
-   soft reverb. Muted by default; never starts without a tap. The choice is
-   remembered for this visit only (sessionStorage), and if sound was already
-   on, music resumes on the first tap/key on the next page.
+   audio.js — background music + gentle Web Audio chimes
+   • The background song is "Best of Arijit Singh Mashup 2024" (AMEET Mashup,
+     assets/audio/best-of-arijit-singh-mashup-2024.mp3), played through a
+     plain looping <audio> element with a soft fade in/out. It is muted by
+     default and never starts without a tap.
+   • Moving between panns uses the soft page shift in app.js: the whole page
+     is swapped inside this same document, so this <audio> element is never
+     destroyed and the song keeps playing without a single pause — on mobile
+     browsers too, where a fresh page load would need a new tap.
+   • When a real page load does happen (first visit, reload, file://), the
+     choice and the song's playback position are remembered for this visit
+     (sessionStorage) and the song resumes from the same line right away;
+     if the browser still asks for a gesture, the very first tap or key
+     starts it immediately.
+   • One-shot chimes/pops/sparks for the buttons stay on the Web Audio API.
+   • If the MP3 cannot load, the old generative ambience (warm pads +
+     music-box arpeggio) takes over automatically.
    ========================================================================== */
 (function () {
   'use strict';
@@ -11,7 +23,10 @@
   const AC = window.AudioContext || window.webkitAudioContext;
   const supported = !!AC;
   const KEY = 'ny27.audio';
-  const BAR = 8;          // seconds per chord
+  const POS_KEY = 'ny27.songpos';
+  const SONG_SRC = 'assets/audio/best-of-arijit-singh-mashup-2024.mp3';
+  const SONG_VOL = 0.5;   // comfortable background level
+  const BAR = 8;          // seconds per chord (fallback ambience)
   const LOOKAHEAD = 2.2;  // schedule this far ahead
 
   const CHORDS = [
@@ -30,8 +45,117 @@
   let barIndex = 0;
   let suspendTimer = 0;
 
-  try { wanted = sessionStorage.getItem(KEY) === 'on'; } catch (e) { /* private mode */ }
+  let song = null, songBroken = false, songFade = 0, songPos = 0, songPosTimer = 0;
 
+  try {
+    wanted = sessionStorage.getItem(KEY) === 'on';
+    songPos = parseFloat(sessionStorage.getItem(POS_KEY)) || 0;
+  } catch (e) { /* private mode */ }
+
+  /* ---------- background song ---------- */
+  function savePos() {
+    if (!song || songBroken) return;
+    try { sessionStorage.setItem(POS_KEY, String(song.currentTime || 0)); } catch (e) { /* ignore */ }
+  }
+
+  function ensureSong() {
+    if (song || songBroken) return song;
+    if (typeof Audio === 'undefined') { songBroken = true; return null; }
+    try {
+      song = new Audio(SONG_SRC);
+      song.loop = true;
+      song.preload = 'auto';
+      song.volume = 0;
+      song.addEventListener('error', function () {
+        // The song could not be loaded — fall back to the generative ambience.
+        songBroken = true;
+        song = null;
+        clearInterval(songFade);
+        songFade = 0;
+        if (wanted) startAudio();
+      });
+      song.addEventListener('loadedmetadata', function () {
+        if (songPos > 1 && isFinite(song.duration) && songPos < song.duration - 1) {
+          try { song.currentTime = songPos; } catch (e) { /* ignore */ }
+        }
+        songPos = 0;
+      });
+      // remember the line every second so the next pann picks up from here
+      clearInterval(songPosTimer);
+      songPosTimer = setInterval(function () {
+        if (song && !song.paused) savePos();
+      }, 1000);
+      window.addEventListener('pagehide', savePos);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) savePos(); });
+    } catch (e) {
+      songBroken = true;
+      song = null;
+    }
+    return song;
+  }
+
+  function fadeSong(target, ms, done) {
+    clearInterval(songFade);
+    songFade = 0;
+    if (!song) { if (done) done(); return; }
+    if (ms <= 0) {
+      song.volume = Math.max(0, Math.min(1, target));
+      if (done) done();
+      return;
+    }
+    const from = song.volume;
+    const t0 = Date.now();
+    songFade = setInterval(function () {
+      if (!song) { clearInterval(songFade); songFade = 0; return; }
+      const p = Math.min(1, (Date.now() - t0) / ms);
+      song.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+      if (p >= 1) {
+        clearInterval(songFade);
+        songFade = 0;
+        if (done) done();
+      }
+    }, 40);
+  }
+
+  function startSong(quick) {
+    const s = ensureSong();
+    if (!s || songBroken) return false;
+    if (s.paused || s.ended) {
+      const pr = s.play();
+      if (pr && pr.catch) {
+        pr.catch(function () {
+          // Browser wants a fresh gesture first — unlock() will try again.
+          if (wanted && song) {
+            clearInterval(songFade);
+            songFade = 0;
+            song.volume = 0;
+          }
+        });
+      }
+    }
+    if (quick) {
+      /* resuming on a freshly loaded page (or right after a blocked autoplay
+         was unlocked): come in at full level at once — no volume dip */
+      clearInterval(songFade);
+      songFade = 0;
+      s.volume = SONG_VOL;
+    } else if (!(songFade === 0 && Math.abs(s.volume - SONG_VOL) < 0.01)) {
+      fadeSong(SONG_VOL, 1100);
+    }
+    return true;
+  }
+
+  function stopSong() {
+    if (!song) return;
+    savePos();
+    fadeSong(0, 380, function () {
+      if (song && !wanted) {
+        try { song.pause(); } catch (e) { /* ignore */ }
+      }
+    });
+  }
+
+  /* ---------- Web Audio graph (chimes + fallback ambience) ---------- */
   function buildImpulse(seconds, decay) {
     const rate = ctx.sampleRate;
     const len = Math.max(1, Math.floor(rate * seconds));
@@ -100,7 +224,7 @@
     lfo.start();
   }
 
-  /* ---------- instruments ---------- */
+  /* ---------- fallback instruments ---------- */
   function schedulePad(t, notes) {
     notes.forEach(function (m, idx) {
       const f = hz(m);
@@ -172,7 +296,7 @@
     }
   }
 
-  /* ---------- scheduler ---------- */
+  /* ---------- scheduler (fallback ambience) ---------- */
   function tick() {
     if (!ctx || !wanted) return;
     const now = ctx.currentTime;
@@ -198,7 +322,7 @@
   }
 
   /* ---------- start / stop ---------- */
-  function startAudio() {
+  function startAudio(quick) {
     if (!wanted || !supported) return;
     ensure();
     clearTimeout(suspendTimer);
@@ -209,13 +333,15 @@
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
     master.gain.setTargetAtTime(0.8, now, 0.5);
-    if (!timer) {
+    // Song first; the generative ambience only if the MP3 is unavailable.
+    if (!startSong(quick) && !timer) {
       if (!(nextBarTime > now + 0.05)) nextBarTime = now + 0.16;
       startScheduler();
     }
   }
 
   function stopAudio() {
+    stopSong();
     if (!ctx) return;
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
@@ -237,14 +363,17 @@
   /* Resume a remembered "on" choice on the first fresh gesture of a page */
   function unlock() {
     if (!wanted) return;
-    if (!ctx || ctx.state === 'suspended' || !timer) startAudio();
+    const songIdle = songBroken || !song || song.paused || song.ended;
+    if (!ctx || ctx.state === 'suspended' || (timer ? false : songIdle)) startAudio(true);
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-    window.addEventListener(evt, unlock, { passive: true });
+    window.addEventListener(evt, unlock, { passive: true, capture: true });
   });
   if (wanted) {
-    // Try right away too (succeeds if the browser allows it), else the listeners above catch a tap.
-    document.addEventListener('DOMContentLoaded', function () { startAudio(); });
+    // This script is deferred, so the page is parsed: try right away. Once the
+    // visitor has interacted with the site the browser lets the song carry on
+    // at once; if not, the listeners above start it on the first tap/key.
+    startAudio(true);
   }
 
   /* ---------- one-shot sounds ---------- */

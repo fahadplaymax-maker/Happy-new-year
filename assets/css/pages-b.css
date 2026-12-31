@@ -1,43 +1,48 @@
 /* ==========================================================================
-   pages-b.css — chapters 05–07: Qadr, Waday, Dua
+   pages-b.css — chapters 05–06: Qadr, Dua
    ========================================================================== */
 
 /* ==========================================================================
-   05 · Tumhari Qadr — bento of gratitude
+   05 · Tumhari Qadr — a colourful bento of gratitude
    ========================================================================== */
 .qmarquee {
   margin-top: clamp(1.9rem, 4vw, 2.9rem);
-  padding: 0.9rem 0;
-  background: rgba(8, 4, 15, 0.22);
-  border-color: rgba(255, 247, 238, 0.16);
+  padding: 0.95rem 0;
+  background: var(--grad-hot);
+  border-top: 0;
+  border-bottom: 0;
+  transform: rotate(-1.1deg);
+  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.6);
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .qmarquee .ticker__track { animation-duration: 27s; }
 .qmarquee .ticker__group {
   gap: 1.1rem;
   padding-right: 1.1rem;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  letter-spacing: 0.015em;
+  font-size: clamp(1.25rem, 3vw, 2.05rem);
+  letter-spacing: 0.01em;
   font-weight: 800;
-  color: var(--ivory);
+  color: #2a0d12;
 }
-.qmarquee .ticker__group .is-out { color: transparent; -webkit-text-stroke: 1px rgba(255, 247, 238, 0.58); }
+.qmarquee .ticker__group .is-out { color: transparent; -webkit-text-stroke: 1.2px rgba(42, 13, 18, 0.78); }
 .qmarquee .ticker__group em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.14em;
+  font-size: 1.16em;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--amber);
+  color: #8a0f3c;
   padding-right: 0.06em;
 }
-.qmarquee .ticker__group i { color: var(--rose); font-size: 0.72em; }
+.qmarquee .ticker__group i { color: #7a0f2a; font-size: 0.72em; }
 
 .bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.85rem, 1.6vw, 1.3rem);
-  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  gap: clamp(0.9rem, 1.7vw, 1.35rem);
+  margin-top: clamp(2rem, 3.6vw, 2.8rem);
 }
 .bento__cell { display: flex; grid-column: span 2; }
 .bento__cell:nth-child(1) { grid-column: span 4; }
@@ -54,58 +59,60 @@
   padding: clamp(1.3rem, 2.3vw, 2rem);
   border-radius: var(--r-lg);
   overflow: hidden;
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--g1, #ff5a7a) 44%, transparent) 0%, transparent 56%),
-    radial-gradient(110% 110% at 0% 100%, color-mix(in srgb, var(--g2, #ff9b4a) 26%, transparent) 0%, transparent 56%),
-    rgba(255, 247, 238, 0.055);
-  border: 1px solid rgba(255, 247, 238, 0.15);
-  box-shadow: 0 34px 76px -46px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: transform 0.4s var(--ease), border-color 0.35s ease, box-shadow 0.4s ease;
+  color: var(--coal);
+  background: var(--tile, linear-gradient(150deg, #fff7e8 0%, #ffe6bd 100%));
+  border: 1px solid rgba(43, 17, 54, 0.08);
+  box-shadow: 0 28px 56px -34px rgba(6, 2, 20, 0.85), 0 5px 0 rgba(8, 3, 24, 0.3);
+  transition: transform 0.4s var(--ease-pop), box-shadow 0.4s ease;
 }
+.bento__cell:nth-child(1) .bento__card { --tile: linear-gradient(135deg, #fff8ea 0%, #ffe2b4 100%); }
+.bento__cell:nth-child(2) .bento__card { --tile: linear-gradient(150deg, #ffe07a 0%, #ffc44d 100%); }
+.bento__cell:nth-child(3) .bento__card { --tile: linear-gradient(150deg, #ffd9e4 0%, #ffb0c9 100%); }
+.bento__cell:nth-child(4) .bento__card { --tile: linear-gradient(150deg, #d2f6ed 0%, #93e5d6 100%); }
+.bento__cell:nth-child(5) .bento__card { --tile: linear-gradient(150deg, #ece1ff 0%, #cdb8ff 100%); }
 .bento__card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 247, 238, 0.32);
-  box-shadow: 0 42px 86px -44px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-6px) rotate(-0.8deg);
+  box-shadow: 0 38px 70px -32px rgba(6, 2, 20, 0.9), 0 5px 0 rgba(8, 3, 24, 0.3);
 }
+.bento__cell:nth-child(even) .bento__card:hover { transform: translateY(-6px) rotate(0.8deg); }
 .bento__num {
   position: absolute;
   right: clamp(1rem, 2vw, 1.6rem);
   top: clamp(0.8rem, 1.8vw, 1.2rem);
   font: 800 clamp(2.4rem, 4.2vw, 3.7rem) / 1 var(--font-display);
   letter-spacing: -0.05em;
-  color: rgba(255, 247, 238, 0.05);
-  -webkit-text-stroke: 1.2px rgba(255, 247, 238, 0.36);
+  color: rgba(43, 17, 54, 0.1);
+  -webkit-text-stroke: 1.3px rgba(43, 17, 54, 0.46);
   pointer-events: none;
   user-select: none;
 }
 .bento__title {
   position: relative;
-  font: 650 clamp(1.28rem, 0.7vw + 1.05rem, 1.62rem) / 1.16 var(--font-display);
+  font: 700 clamp(1.32rem, 0.7vw + 1.08rem, 1.68rem) / 1.14 var(--font-display);
   letter-spacing: -0.03em;
-  color: var(--ivory);
-  padding-right: 2.8rem;
+  color: var(--coal);
+  /* long titles (03, 04, 05) stay clear of the big outlined number */
+  padding-right: 4rem;
 }
 .bento__title i {
   font-style: normal;
   font-size: 0.66em;
-  color: var(--amber);
+  color: #d81b60;
   margin-right: 0.4rem;
   vertical-align: 0.14em;
 }
 .bento__text {
   position: relative;
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.68;
-  color: rgba(255, 247, 238, 0.78);
+  color: rgba(43, 17, 54, 0.86);
   text-wrap: pretty;
   max-width: 30rem;
 }
 
 .bento__cell:nth-child(1) .bento__card { min-height: clamp(14.5rem, 23vw, 18.5rem); padding-bottom: clamp(1.5rem, 2.5vw, 2.2rem); }
-.bento__cell:nth-child(1) .bento__title { font-size: clamp(1.65rem, 2.1vw + 0.9rem, 2.55rem); letter-spacing: -0.035em; }
-.bento__cell:nth-child(1) .bento__text { font-size: clamp(1rem, 0.3vw + 0.92rem, 1.1rem); max-width: 26rem; }
+.bento__cell:nth-child(1) .bento__title { font-size: clamp(1.7rem, 2.1vw + 0.95rem, 2.65rem); letter-spacing: -0.035em; }
+.bento__cell:nth-child(1) .bento__text { font-size: clamp(1.04rem, 0.3vw + 0.96rem, 1.14rem); max-width: 27rem; }
 .bento__cell:nth-child(1) .bento__num { font-size: clamp(3rem, 5.5vw, 4.8rem); }
 
 @media (max-width: 940px) {
@@ -115,154 +122,28 @@
   .bento__cell:nth-child(5) { grid-column: span 2; }
   .bento__cell:nth-child(5) .bento__card { min-height: 10.5rem; }
   .bento__cell:nth-child(4) .bento__card { min-height: 12.5rem; }
+  .bento__title { padding-right: 3.25rem; }
 }
 @media (max-width: 580px) {
-  .bento { grid-template-columns: 1fr; gap: 0.85rem; }
+  .bento { grid-template-columns: 1fr; gap: 0.9rem; }
   .bento__cell, .bento__cell:nth-child(1), .bento__cell:nth-child(5) { grid-column: auto; }
-  .bento__card { min-height: 0 !important; padding: 1.4rem 1.3rem; }
+  .bento__card { min-height: 0 !important; padding: 1.45rem 1.3rem; }
   .bento__cell:nth-child(1) .bento__card { min-height: 13.5rem !important; }
+  .bento__title { padding-right: 3rem; }
 }
 
 /* ==========================================================================
-   06 · Waday — three promises under a rising sun
+   06 · Dua — the final wish, warm and full of hearts
    ========================================================================== */
-.chapter--waday { position: relative; overflow: clip; }
-.chapter--waday .wrap,
-.chapter--waday .foot { position: relative; z-index: 2; }
-.chapter--waday .pagenav .btn--glass { background: rgba(8, 4, 15, 0.66); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 40px -20px rgba(0, 0, 0, 0.8); }
-.chapter--waday .pagenav__back { color: var(--ivory); text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75); }
-.chapter--waday .foot { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65); }
-
-.dawn {
-  position: absolute;
-  left: 50%;
-  bottom: -30vmax;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 205, 130, 0.72) 0%, rgba(255, 130, 90, 0.44) 32%, rgba(255, 90, 130, 0.18) 56%, transparent 72%);
-  transform: translate(-50%, 14vmax);
-  opacity: 0.45;
-  transition: transform 2.6s var(--ease), opacity 2.4s ease;
-  will-change: transform;
-}
-.dawn::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 21%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, #fff6df 0%, #ffe2a8 34%, #ffb46e 66%, rgba(255, 150, 100, 0) 74%);
-  box-shadow: 0 0 90px 30px rgba(255, 190, 110, 0.38);
-}
-body.is-dawn .dawn { transform: translate(-50%, 0); opacity: 1; }
-body[data-mood='waday'] .bg__glow { opacity: 0.4; }
-
-.vows {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.95rem, 1.8vw, 1.45rem);
-  align-items: stretch;
-  margin-top: clamp(2rem, 4.5vw, 3.2rem);
-}
-.vows__cell { display: flex; }
-@media (min-width: 900px) {
-  .vows__cell:nth-child(2) { margin-top: 2.6rem; }
-}
-
-.vow {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: clamp(1.45rem, 2.6vw, 2.2rem);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--g1, #8c5bff) 34%, transparent) 0%, transparent 56%),
-    radial-gradient(100% 80% at 0% 100%, color-mix(in srgb, var(--g2, #ff5a8a) 24%, transparent) 0%, transparent 56%),
-    rgba(10, 5, 20, 0.42);
-  border: 1px solid rgba(255, 247, 238, 0.17);
-  box-shadow: 0 36px 84px -46px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: transform 0.4s var(--ease), border-color 0.35s ease;
-}
-.vow::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 3px;
-  background: var(--grad-hot);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.55s var(--ease);
-}
-.vow:hover { transform: translateY(-6px); border-color: rgba(255, 247, 238, 0.34); }
-.vow:hover::after { transform: scaleX(1); }
-
-.vow__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.7rem;
-}
-.vow__icon {
-  width: 3.5rem; height: 3.5rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 247, 238, 0.09);
-  border: 1px solid rgba(255, 247, 238, 0.24);
-  color: var(--amber);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-.vow__icon svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.vow__no {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(2.3rem, 3.2vw, 3.05rem);
-  line-height: 1;
-  background: var(--grad-hot);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
-}
-.vow__title {
-  font: 700 clamp(1.55rem, 1.5vw + 1rem, 2.05rem) / 1.08 var(--font-display);
-  letter-spacing: -0.035em;
-  color: var(--ivory);
-}
-.vow__text {
-  font-size: 0.98rem;
-  line-height: 1.74;
-  color: rgba(255, 247, 238, 0.78);
-  text-wrap: pretty;
-}
-
-@media (max-width: 899px) {
-  .vows { grid-template-columns: 1fr; gap: 0.95rem; }
-  .vow { padding: 1.4rem 1.3rem 1.5rem; }
-  .vow__top { margin-bottom: 0.3rem; }
-}
-
-/* ==========================================================================
-   07 · Dua — the final wish, warm and full of hearts
-   ========================================================================== */
-body[data-mood='dua'] .bg__glow { opacity: 0.95; }
-body[data-mood='dua'] .bg__blob--3 { opacity: 0.62; }
-body[data-mood='dua'] .bg__grid { opacity: 0.7; }
+body[data-mood='dua'] .bg__glow { opacity: 1; }
+body[data-mood='dua'] .bg__blob--3 { opacity: 0.7; }
+body[data-mood='dua'] .bg__grid { opacity: 0.85; }
 
 .chapter--dua {
   position: relative;
   text-align: center;
   overflow: clip;
-  padding-top: clamp(6.2rem, 10.5vh, 7.6rem);
+  padding-top: clamp(5.9rem, 9vh, 6.9rem);
 }
 .chapter--dua::before {
   content: '';
@@ -271,7 +152,7 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   width: min(64rem, 130vw);
   height: min(36rem, 58vh);
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 200, 130, 0.26) 0%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(255, 205, 130, 0.3) 0%, transparent 72%);
   pointer-events: none;
 }
 
@@ -288,7 +169,7 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   left: var(--x);
   width: var(--s);
   height: var(--s);
-  color: rgba(255, 176, 186, var(--o, 0.3));
+  color: rgba(255, 186, 170, var(--o, 0.3));
   animation: floatUp var(--dur, 18s) linear var(--delay, 0s) infinite;
   will-change: transform, opacity;
 }
@@ -308,9 +189,9 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   flex: 1;
   justify-content: center;
   align-items: center;
-  gap: clamp(0.95rem, 2vh, 1.4rem);
-  padding-top: clamp(0.5rem, 2vh, 1.5rem);
-  padding-bottom: clamp(0.75rem, 2.5vh, 1.75rem);
+  gap: clamp(0.8rem, 1.7vh, 1.2rem);
+  padding-top: clamp(0.4rem, 1.6vh, 1.1rem);
+  padding-bottom: clamp(0.6rem, 2vh, 1.4rem);
 }
 
 .dua__title {
@@ -323,22 +204,23 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
 }
 .dua__title > span {
   display: block;
-  font-size: clamp(3.15rem, 11.6vw, 9.4rem);
+  font-size: clamp(3.15rem, 11.2vw, 8.1rem);
   line-height: 0.9;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   color: var(--ivory);
   white-space: nowrap;
-  text-shadow: 0 18px 60px rgba(20, 6, 14, 0.55);
+  text-shadow: 0 18px 60px rgba(23, 10, 54, 0.55);
 }
 .dua__title em {
   display: inline-block;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(3.9rem, 15.4vw, 12.4rem);
-  line-height: 0.9;
+  font-size: clamp(3.9rem, 14.8vw, 10.6rem);
+  line-height: 0.88;
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, #ffe9c4 0%, #ffc46b 34%, #ff8a6a 66%, #ff6a9a 100%);
+  background: linear-gradient(100deg, #fff3d6 0%, #ffd36b 28%, #ff8a6a 62%, #ff5a9a 100%);
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -346,47 +228,53 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   padding-bottom: 0.07em;
   margin-bottom: -0.07em;
   white-space: nowrap;
+  animation: gradPan 7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 14px 40px rgba(255, 120, 90, 0.3));
 }
 .dua__title em.dua__name {
-  font-size: clamp(2.95rem, 11.4vw, 9.2rem);
+  font-size: clamp(2.95rem, 11vw, 7.7rem);
   margin-top: -0.02em;
-  background: linear-gradient(100deg, #fff3dc 0%, #ffd08a 45%, #ff9a8a 100%);
+  background: linear-gradient(100deg, #fff8e6 0%, #ffd98a 42%, #ff9a8a 78%, #ff6aa8 100%);
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
 }
 
 .dua__wish {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.3rem, 1.5vw + 0.92rem, 1.78rem);
-  line-height: 1.42;
-  color: #fff8ef;
+  font-size: clamp(1.34rem, 1.5vw + 0.96rem, 1.86rem);
+  line-height: 1.44;
+  color: #fffaf0;
   max-width: 44rem;
   text-wrap: pretty;
-  text-shadow: 0 2px 24px rgba(20, 6, 14, 0.45);
+  text-shadow: 0 2px 24px rgba(23, 10, 54, 0.5);
 }
 .dua__closing {
-  font-size: clamp(0.95rem, 0.3vw + 0.88rem, 1.04rem);
+  font-size: clamp(1rem, 0.3vw + 0.94rem, 1.1rem);
   line-height: 1.78;
-  color: rgba(255, 247, 238, 0.84);
+  color: rgba(255, 248, 234, 0.92);
   max-width: 40rem;
   text-wrap: pretty;
 }
 .dua__signline {
   font-family: var(--font-hand);
   font-size: clamp(1.95rem, 2.5vw + 1rem, 2.85rem);
+  font-weight: 600;
   line-height: 1.1;
-  color: #ffe0a8;
+  color: #ffe3ae;
   transform: rotate(-2deg);
   margin-top: clamp(0.15rem, 1vh, 0.5rem);
   text-shadow: 0 4px 26px rgba(60, 15, 20, 0.5);
 }
 .dua__signoff {
-  font: 500 0.84rem/1.5 var(--font-sans);
-  letter-spacing: 0.09em;
-  color: rgba(255, 247, 238, 0.86);
+  font: 600 0.9rem/1.5 var(--font-sans);
+  letter-spacing: 0.06em;
+  color: rgba(255, 248, 234, 0.9);
 }
-.dua__signoff b { font-weight: 600; color: var(--ivory); }
+.dua__signoff b { font-weight: 800; color: #fff; }
 
 .dua__actions {
   display: flex;
@@ -398,21 +286,35 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   margin-top: clamp(0.4rem, 1.4vh, 0.9rem);
 }
 .dua__actions .btn { flex: 1 1 15rem; max-width: 22rem; }
+.dua__actions .btn { min-height: 3.55rem; }
+
 .btn--dark {
   color: var(--ivory);
-  background: rgba(8, 4, 15, 0.46);
-  border: 1px solid rgba(255, 247, 238, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(23, 10, 54, 0.52);
+  border: 1.5px solid rgba(255, 248, 234, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 .btn--dark::after { display: none; }
-.btn--dark:hover { background: rgba(8, 4, 15, 0.62); border-color: rgba(255, 247, 238, 0.5); }
+.btn--dark:hover { background: rgba(23, 10, 54, 0.68); border-color: rgba(255, 248, 234, 0.55); }
 .btn--dark svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .btn--dark .btn__heart { fill: currentColor; stroke: none; }
-.dua__actions .btn { min-height: 3.5rem; }
 
-.btn.is-beating { animation: heartBeat 0.8s var(--ease); }
+/* the heart button is the golden star of the finale */
+#heart-btn {
+  color: #2a0d12;
+  background: var(--grad-hot);
+  background-size: 180% 100%;
+  border: 0;
+  box-shadow: 0 18px 40px -16px rgba(255, 86, 110, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#heart-btn:hover { background: var(--grad-hot); background-position: 100% 50%; border: 0; }
+#heart-btn .btn__heart { fill: #c2185b; }
+
+.btn.is-beating { animation: heartBeat 0.8s var(--ease-pop); }
 @keyframes heartBeat {
   0% { transform: scale(1); }
   28% { transform: scale(1.07); }
@@ -424,9 +326,10 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
   min-height: 1.7em;
   margin-top: 0.1rem;
   font-family: var(--font-hand);
-  font-size: clamp(1.45rem, 1.6vw + 0.95rem, 1.85rem);
+  font-size: clamp(1.5rem, 1.6vw + 1rem, 1.9rem);
+  font-weight: 600;
   line-height: 1.2;
-  color: #ffe3b8;
+  color: #ffe6b8;
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.45s ease, transform 0.45s var(--ease);
@@ -434,10 +337,46 @@ body[data-mood='dua'] .bg__grid { opacity: 0.7; }
 }
 .dua__note.is-on { opacity: 1; transform: translateY(0); }
 
+/* short desktop / laptop screens: scale the wish down so the whole finale still fits */
+@media (max-height: 1100px) and (min-width: 760px) {
+  .chapter--dua {
+    padding-top: clamp(4.9rem, 8.4vh, 5.9rem);
+    padding-bottom: clamp(0.7rem, 2vh, 1.4rem);
+  }
+  .dua__wrap {
+    gap: clamp(0.5rem, 1.25vh, 0.85rem);
+    padding-top: 0.2rem;
+    padding-bottom: 0.4rem;
+  }
+  .dua__title { margin-top: 0; }
+  .dua__title > span { font-size: clamp(2.7rem, 9vh, 5.4rem); }
+  .dua__title em { font-size: clamp(3.3rem, 12.6vh, 7.8rem); }
+  .dua__title em.dua__name { font-size: clamp(2.6rem, 9.2vh, 5.6rem); }
+  .dua__wish { font-size: clamp(1.25rem, 2.5vh, 1.62rem); line-height: 1.4; max-width: 50rem; }
+  .dua__closing { font-size: clamp(1rem, 1.9vh, 1.1rem); line-height: 1.55; }
+  .dua__signline { font-size: clamp(1.7rem, 4.6vh, 2.4rem); margin-top: 0; }
+  .dua__actions { margin-top: 0.15rem; }
+  .dua__actions .btn { min-height: 3.2rem; }
+  .dua__note { min-height: 1.45em; font-size: clamp(1.35rem, 2.9vh, 1.7rem); }
+  .chapter--dua .foot { padding-top: 0.9rem; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.1rem); }
+}
+/* very short laptop screens: one more gentle squeeze */
+@media (max-height: 760px) and (min-width: 760px) {
+  .dua__title > span { font-size: clamp(2.4rem, 8vh, 3.9rem); }
+  .dua__title em { font-size: clamp(3rem, 11vh, 5.5rem); }
+  .dua__title em.dua__name { font-size: clamp(2.3rem, 8.2vh, 4rem); }
+  .dua__wish { font-size: clamp(1.14rem, 2.5vh, 1.4rem); line-height: 1.36; }
+  .dua__signline { font-size: clamp(1.5rem, 4.2vh, 2rem); }
+}
+
+@media (max-width: 420px) {
+  #heart-btn { color: #2a0d12; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .float-heart { display: none; }
-  .dawn { transition: none; transform: translate(-50%, 0); opacity: 1; }
   .btn.is-beating { animation: none; }
-  .bento__card, .vow { transition: border-color 0.3s ease; }
-  .bento__card:hover, .vow:hover { transform: none; }
+  .bento__card { transition: box-shadow 0.3s ease; }
+  .bento__card:hover, .bento__cell:nth-child(even) .bento__card:hover { transform: none; }
+  .qmarquee { transform: none; }
 }

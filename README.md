@@ -37,7 +37,7 @@ python -m http.server 8080
 npx serve .
 ```
 
-Phir browser mein <http://localhost:8080> kholen. `index.html` ko double-click karke bhi khol sakte hain, magar local server recommended hai.
+Phir browser mein <http://localhost:8080> kholen. **Local server ya kisi bhi web host (http/https) se kholne par pann "soft shift" hote hain** — page wahi rehta hai, sirf andar ka content badalta hai, is liye background song agle pann par bhi bilkul nahi rukti (mobile browsers par bhi nahi). `index.html` ko double-click (`file://`) karke bhi khol sakte hain; wahan browser security ki wajah se har pann alag page load hota hai, magar song phir bhi apni jagah se aage chalti rehti hai (desktop par foran, mobile par pehle tap/key par).
 
 ---
 
@@ -56,7 +56,7 @@ Poora text seedha HTML files mein hai — koi content file ya build step nahi. S
 | **Qadr (05)** | `qadr.html` → `.qmarquee` ke words aur paanch `.bento` cards (`.bento__title` + `.bento__text`). |
 | **Dua & dil ki lines (06)** | `dua.html` → `.dua__wish`, `.dua__closing`, `.dua__signline`. Heart button ki rotating lines `assets/js/app.js` → `initDua()` ke `notes` array mein hain. |
 | **Agli kahani ki jhalki (`tease`)** | Har chapter ke pagenav se just pehle `<p class="tease">…</p>`. |
-| **Background song** | `assets/audio/vibes-of-love-mashup-2026.mp3` (isi naam se replace karein, ya `assets/js/audio.js` mein `SONG_SRC` badlein). Volume ke liye `SONG_VOL` (default 0.5). |
+| **Background song** | `assets/audio/best-of-arijit-singh-mashup-2024.mp3` — *"Best of Arijit Singh Mashup 2024"* (AMEET Mashup). Naya MP3 isi naam se replace karein, ya `assets/js/audio.js` mein `SONG_SRC` badlein. Volume ke liye `SONG_VOL` (default 0.5). |
 | **Curtain ke notes** | Har HTML ke `.curtain__note` mein. |
 | **Page titles / meta description** | Har HTML ke `<head>` mein (titles ke saal khud update ho jate hain). |
 
@@ -66,7 +66,7 @@ Poora text seedha HTML files mein hai — koi content file ya build step nahi. S
 
 ## Share karna
 
-Folder khud ek mukammal website hai. Kisi bhi static host par chal jayegi (background song `assets/audio/` mein hai, is liye upload mein ~35 MB audio bhi shamil hoga):
+Folder khud ek mukammal website hai. Kisi bhi static host par chal jayegi (background song `assets/audio/` mein hai, is liye upload mein ~18 MB audio bhi shamil hoga). Hosted link (https) par soft page shifts aur lagataar music dono kaam karte hain:
 
 - **Netlify Drop** — poora `new year wish` folder <https://app.netlify.com/drop> par drag karein.
 - **GitHub Pages** — repository banayein, files upload karein, *Settings → Pages → Deploy from branch* (`main`, `/root`).
@@ -98,15 +98,15 @@ new year wish/
     │   ├── pages-b.css        # 05 qadr (colourful bento), 06 dua
     │   └── newyear.css        # sab pages ka animated "Happy New Year" backdrop (fireworks, lanterns, diyas, toran, bunting, confetti, stamps)
     ├── audio/
-    │   └── vibes-of-love-mashup-2026.mp3   # background song (Vibes of Love Mashup 2026 — ~35 MB)
+    │   └── best-of-arijit-singh-mashup-2024.mp3   # background song (Best of Arijit Singh Mashup 2024 — AMEET Mashup, ~18 MB)
     ├── js/
-    │   ├── fx.js              # Canvas engine: fireworks, gold dust, confetti (window.NY_FX)
-    │   ├── audio.js           # Background song (loop + fade + cross-page resume) + Web Audio chimes; generative ambience fallback (window.NY_AUDIO)
-    │   └── app.js             # Controller: curtain, year, sound, twinkling lights, kinetic letters, reveals, reading bar, shak dawn + Special Sorry (thread, notes, finale hearts), hearts, replay
+    │   ├── fx.js              # Canvas engine: fireworks, gold dust, confetti (window.NY_FX) — har page par
+    │   ├── audio.js           # Background song (loop + fade + soft-shift continuity + resume on real page loads) + Web Audio chimes; generative ambience fallback (window.NY_AUDIO)
+    │   └── app.js             # Controller: curtain, soft page shifts (fetch + swap, persistent audio/canvas), history Back/Forward, year, sound, twinkling lights, kinetic letters, reveals, reading bar, shak dawn + Special Sorry (thread, notes, finale hearts), hearts, replay
     └── fonts/                 # Bricolage Grotesque (full wght+wdth), Instrument Serif (+italic), Plus Jakarta Sans, Caveat
 ```
 
-Scripts har page par `defer` ke saath is order mein load hote hain: `audio.js → app.js` (aur `index.html` / `naya-saal.html` par `fx.js` bhi). `shak.html` par `base.css` ke baad apni `shak.css`, phir `sorry.css` (Special Sorry), aur sab se aakhir mein `newyear.css` aati hai. Sab pages par sab se aakhir mein `newyear.css` load hoti hai. Fonts self-hosted hain — koi Google Fonts request nahi.
+Scripts har page par `defer` ke saath is order mein load hote hain: `fx.js → audio.js → app.js`. Har page ke `</body>` se pehle ek hi shared `<canvas class="fx" id="fx">` hai (soft shifts mein yahi canvas zinda rehta hai). `shak.html` par `base.css` ke baad apni `shak.css`, phir `sorry.css` (Special Sorry), aur sab se aakhir mein `newyear.css` aati hai. Sab pages par sab se aakhir mein `newyear.css` load hoti hai (soft shift par bhi nayi stylesheet `newyear.css` se pehle lagti hai aur purani hat jati hai). Fonts self-hosted hain — koi Google Fonts request nahi.
 
 ---
 
@@ -123,8 +123,9 @@ Scripts har page par `defer` ke saath is order mein load hote hain: `audio.js �
 - **Reading bar:** `initReadbar()` har page par screen ke bilkul oopar ek 3px ki gradient line banata hai jo scroll ke saath bharti hai (`aria-hidden`, sirf JS ke saath).
 - **Mood:** har page ke `body[data-mood]` se background aur accents badalte hain (`home`, `reveal`, `shak`, `maafi`, `qadr`, `dua`). Maafi par poora pann dhoop wali subah jaisa cream ho jata hai (topbar, dots, sound toggle aur tease bhi usi ke mutabiq).
 - **Motion:** `html.js` par page pehle curtain ke neeche hota hai; load hone par curtain uth-ta hai (≈460ms) aur phir content reveal hota hai. Internal links (`data-nav`) curtain gira kar navigate karte hain (≈660ms). Reduced-motion mein ye sab ~40–60ms ka ho jata hai.
-- **FX:** fireworks/gold dust/confetti `fx.js` canvas par chalte hain; sirf tab tak animate karte hain jab tak particles zinda hon. Counts mobile/desktop ke liye cap hain aur DPR 2 tak.
-- **Sound:** **default mute.** Toggle dabane se pehle koi audio load ya play nahi hota. Toggle on karte hi background song — **"Vibes of Love Mashup 2026"** (`assets/audio/vibes-of-love-mashup-2026.mp3`) — loop mein, halke fade-in ke saath (volume 0.5) chalti hai; toggle off par fade-out ke baad pause. Button ke chime/pop/spark Web Audio par hi rehte hain, is liye song ke upar narm se bajte hain. Choice `sessionStorage` mein rehti hai aur song ki position bhi save hoti hai: agle pann par pehle tap/key par wahi line se aage chalti hai. Agar MP3 load na ho to purani generative ambience (pads + music-box arpeggio) khud sambhal leti hai. Web Audio na ho to toggle chhup jata hai. Toggle ka label aur `aria-pressed` update hote hain.
+- **Soft page shifts (lagataar music):** http/https par internal links (`a[data-nav]`, brand, step dots, pichhla/agla, open button, replay) normal page load nahi karte. `app.js` agla HTML `fetch()` karke `DOMParser` se parhta hai, missing stylesheet pehle load karta hai, phir `#curtain` ke neeche `body` ka content (sprite, sky, topbar, main) swap kar deta hai — aur `#curtain`, `#fx` canvas, reading bar aur sab se ahem **`new Audio()` se chal rahi background song** wahi ke wahi zinda rehte hain. Address bar `history.pushState` se update hota hai, Back/Forward par wahi soft swap hota hai, title/meta/`data-page`/`data-mood` badalte hain, scroll top par jata hai aur naya `main` focus hota hai. Purane pann ke listeners/timers/observers cleanup se hat jate hain. Hover/touch par agla page pehle hi prefetch ho jata hai. Agar `fetch()` fail ho, ya `file://` ho (jahan browser fetch block karta hai), to wahi purana tareeqa — curtain + normal page load — chalta hai. Reduced-motion mein soft shift bhi foran hota hai.
+- **FX:** fireworks/gold dust/confetti `fx.js` canvas par chalte hain; sirf tab tak animate karte hain jab tak particles zinda hon. Counts mobile/desktop ke liye cap hain aur DPR 2 tak. Particle canvas har page par maujood hai aur soft shift par `FX.clear()` ke baad naye pann ke liye dobara use hota hai.
+- **Sound:** **default mute.** Toggle dabane se pehle koi audio load ya play nahi hota. Toggle on karte hi background song — **"Best of Arijit Singh Mashup 2024"** (AMEET Mashup, `assets/audio/best-of-arijit-singh-mashup-2024.mp3`) — loop mein, halke fade-in ke saath (volume 0.5) chalti hai; toggle off par fade-out ke baad pause. Soft shifts mein wahi audio object bajaati rehti hai — pann badalne par ek pal ke liye bhi pause nahi hoti, chahe mobile browser ho jise naye page par autoplay ke liye tap chahiye hota hai. Button ke chime/pop/spark Web Audio par hi rehte hain, is liye song ke upar narm se bajte hain. Asli page load par (pehli visit, reload, `file://`) choice `sessionStorage` se yaad rehti hai aur song ki position bhi save hoti hai: browser ijazat de to foran usi line se aage chalti hai (bina volume dip ke), warna page par pehla tap/key use foran chaloo kar deta hai. Agar MP3 load na ho to purani generative ambience (pads + music-box arpeggio) khud sambhal leti hai. Web Audio na ho to toggle chhup jata hai. Toggle ka label aur `aria-pressed` update hote hain.
 
 ---
 
